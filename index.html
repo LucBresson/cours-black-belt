@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu des cours · Parcours Black Belt Lean Six Sigma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231423DC'/%3E%3Cpath d='M4 19 20 5' stroke='%2396CD32' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<script>try{if(localStorage.getItem('bb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body class="home">
+<header class="topbar">
+  <a class="brand" href="index.html"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="17" r="2" fill="#fff"/><circle cx="10" cy="12.5" r="2" fill="#fff" opacity=".85"/><circle cx="15" cy="11" r="2" fill="#fff" opacity=".85"/><circle cx="19" cy="6" r="2" fill="#fff"/><path d="M3 19.5 21 4.5" stroke="#96CD32" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div>Parcours statistique Black Belt<small>Lean Six Sigma · Enedis</small></div></a>
+  <div class="spacer"></div>
+  <a class="nav-menu" href="#cours"><span>Les cours</span></a>
+  <a class="nav-menu hide-sm" href="#ressources"><span>Classeurs Excel</span></a>
+  <button class="icon-btn" id="themeBtn" aria-label="Basculer le thème"><i data-ic="moon"></i><span id="themeLbl">Sombre</span></button>
+</header>
+<main class="home-main"><div class="home-wrap">
+<section class="hero home-hero">
+  <svg class="deco" id="heroSvg" viewBox="0 0 520 380" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="eyebrow"><i></i>Formation Black Belt Lean Six Sigma · Statistiques appliquées</div>
+  <h1>Cinq cours interactifs pour <span>décider avec les données</span></h1>
+  <p class="lead">De l'intervalle de confiance à la régression multiple : chaque cours combine théorie, labs interactifs, modules Minitab et Excel, cas pratique Enedis, quiz et fiche mémo.</p>
+  <div class="cta"><a class="btn btn-white" id="resumeBtn" href="ic-moyenne-puissance.html">Commencer le parcours <i data-ic="arrow"></i></a><a class="btn btn-ghost-w" href="#cours">Voir les cours</a></div>
+  <div class="stats" id="homeStats"></div>
+</section>
+
+<section class="home-sec">
+  <div class="home-head"><div><div class="kicker">Parcours conseillé</div><h2>Un fil rouge, du plus simple au plus complet</h2></div><div class="glob" id="globProg"></div></div>
+  <div class="path" id="path"></div>
+</section>
+
+<section class="home-sec" id="cours">
+  <div class="home-head"><div><div class="kicker">Les cours</div><h2>Choisissez un module</h2></div><p class="hint" style="max-width:420px;margin:0">Votre progression est enregistrée dans ce navigateur, sur cet ordinateur. Elle se met à jour quand vous parcourez un cours.</p></div>
+  <div class="cgrid" id="cgrid"></div>
+</section>
+
+<section class="home-sec" id="ressources">
+  <div class="home-head"><div><div class="kicker">À télécharger</div><h2>Classeurs Excel d'exercices</h2></div></div>
+  <div class="res-list" id="resList"></div>
+  <p class="hint">Chaque classeur contient les jeux de données, des formules actives en français une fois ouvert dans Excel, et des exercices corrigés. Les CSV de chaque jeu de données se téléchargent aussi depuis les cours.</p>
+</section>
+
+<section class="home-sec">
+  <div class="grid3">
+    <div class="card"><div class="ic"><i data-ic="spark"></i></div><h4>Labs interactifs</h4><p class="hint" style="margin:0">Curseurs, simulations, graphiques survolables : manipulez pour comprendre avant de calculer.</p></div>
+    <div class="card"><div class="ic"><i data-ic="target"></i></div><h4>Minitab et Excel</h4><p class="hint" style="margin:0">Chemins de menus, sorties Minitab annotées et formules Excel à copier, calculées sur les mêmes données.</p></div>
+    <div class="card"><div class="ic"><i data-ic="check"></i></div><h4>Pour la certification</h4><p class="hint" style="margin:0">Pièges, check-list, quiz de 10 questions et fiche mémo imprimable dans chaque cours.</p></div>
+  </div>
+</section>
+
+<footer class="home-foot">Toutes les données des cours et des classeurs sont des <b>données fictives pédagogiques</b>, inspirées de situations Enedis. Les libellés Minitab correspondent à la version française et peuvent varier légèrement selon la version. Fonctionne hors ligne : aucun service externe.</footer>
+</div></main>
+
+<div id="toast"></div>
+<script>const COURSES=[{"slug": "ic", "file": "ic-moyenne-puissance.html", "n": "1", "title": "IC de la moyenne et puissance", "sub": "Estimer µ à 95 % et dimensionner un essai", "color": "#1423DC", "dur": "2 h 30", "level": "Black Belt", "labs": 8, "deco": "bell", "eyebrow": "Module Black Belt · Phases Mesurer et Analyser", "h1": "Estimer <span>µ à 95 %</span> et maîtriser la puissance", "lead": "Distribution d'échantillonnage, intervalles de confiance z et t, taille d'échantillon, risques α et β, courbe de puissance : tout ce qu'il faut pour estimer juste et dimensionner un essai.", "desc": "Simulateur d'intervalles, σ connu ou inconnu, taille d'échantillon pour une marge donnée, distributions H₀/H₁ interactives et courbe de puissance.", "chapters": ["Pourquoi un intervalle ?", "Distribution d'échantillonnage", "Interpréter un IC à 95 %", "σ connu (z) ou inconnu (t)", "Largeur de l'intervalle", "Taille d'échantillon pour une marge", "Risques α, β et puissance", "Courbe de puissance", "Cas pratique Enedis", "Pièges, check-list et quiz", "Fiche mémo"]}, {"slug": "tests", "file": "tests-hypothese.html", "n": "2", "title": "Tests d'hypothèse", "sub": "Choisir, réaliser et interpréter un test", "color": "#4b2bd8", "dur": "3 h", "level": "Black Belt", "labs": 10, "deco": "bell", "eyebrow": "Module Black Belt · Phase Analyser", "h1": "Les <span>tests d'hypothèse</span>, sans zone d'ombre", "lead": "H₀ et H₁, risques α et β, valeur de p, démarche en 6 étapes, arbre de choix des tests, tests t, proportions, khi-deux, variances, normalité et alternatives non paramétriques.", "desc": "Valeur de p visuelle, arbre de décision, tests t (1 échantillon, Welch, apparié), proportions, khi-deux, variances, normalité, non paramétrique, simulation des faux positifs.", "chapters": ["La logique du test", "La valeur de p", "Démarche et choix du test", "Tests t sur les moyennes", "Proportions et khi-deux", "Variances et normalité", "Tests non paramétriques", "Faux positifs et p-hacking", "Cas pratique Enedis", "Pièges, check-list et quiz", "Fiche mémo"]}, {"slug": "anova", "file": "anova-un-facteur.html", "n": "3", "title": "ANOVA à un facteur", "sub": "Comparer plus de deux moyennes", "color": "#0e7c86", "dur": "2 h 30", "level": "Black Belt", "labs": 8, "deco": "boxes", "eyebrow": "Module Black Belt · Phase Analyser", "h1": "Comparer plusieurs moyennes avec l'<span>ANOVA</span>", "lead": "Décomposition SCT = SCInter + SCIntra, test F, hypothèses, comparaisons multiples de Tukey et Fisher, lien avec la régression, Kruskal-Wallis et taille d'effet.", "desc": "Décomposition de la variance en direct, boîtes à moustaches, Bartlett et Levene, Tukey avec lettres de groupement, ANOVA vue comme une régression.", "chapters": ["Pourquoi l'ANOVA ?", "SCT = SCInter + SCIntra", "Table d'ANOVA et test F", "Visualiser les groupes", "Hypothèses et résidus", "Comparaisons multiples", "ANOVA et régression", "Kruskal-Wallis et taille d'effet", "Cas pratique Enedis", "Pièges, check-list et quiz", "Fiche mémo"]}, {"slug": "regression", "file": "regression-lineaire.html", "n": "4", "title": "Régression linéaire simple", "sub": "Modéliser Y = f(X)", "color": "#232873", "dur": "3 h", "level": "Black Belt", "labs": 9, "deco": "dots", "eyebrow": "Module Black Belt · Phase Analyser", "h1": "Comprendre la <span>régression linéaire</span>, par la pratique", "lead": "De la corrélation à la régression multiple : modéliser Y = f(X), tester, diagnostiquer et passer à l'action. Avec des exemples interactifs, un cas Enedis et des modules Minitab et Excel.", "desc": "Corrélation, moindres carrés, inférence, résidus « quatre en un », points influents, introduction à la régression multiple et transformations.", "chapters": ["Pourquoi la régression ?", "Corrélation", "Régression simple", "Inférence", "Hypothèses et résidus", "Points influents", "Régression multiple", "Transformations", "Cas pratique Enedis", "Pièges, check-list et quiz", "Fiche mémo"]}, {"slug": "rm", "file": "regression-multiple.html", "n": "5", "title": "Régression linéaire multiple", "sub": "Plusieurs X, un modèle robuste", "color": "#5f8f14", "dur": "3 h 30", "level": "Black Belt", "labs": 9, "deco": "dots", "eyebrow": "Module Black Belt · Phases Analyser et Innover", "h1": "La <span>régression multiple</span> en profondeur", "lead": "Forme matricielle, « toutes choses égales par ailleurs », variables indicatrices, interactions, multicolinéarité, sélection de modèle, validation et prévision.", "desc": "Effets partiels, indicatrices et interactions, FIV, meilleurs sous-ensembles (Cp de Mallows, R² prévisionnel), pas à pas, diagnostics et prévision.", "chapters": ["Pourquoi plusieurs X ?", "Forme matricielle", "Toutes choses égales par ailleurs", "Indicatrices et interactions", "Multicolinéarité et FIV", "Sélection du modèle", "Résidus et points influents", "Validation et prévision", "Cas pratique Enedis", "Pièges, check-list et quiz", "Fiche mémo"]}];const PAGE_SLUG="index";</script>
+<script src="assets/core.js"></script>
+<script src="assets/page-index.js"></script>
+</body>
+</html>

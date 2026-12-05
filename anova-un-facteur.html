@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANOVA à un facteur · Parcours Black Belt Lean Six Sigma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231423DC'/%3E%3Cpath d='M4 19 20 5' stroke='%2396CD32' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<script>try{if(localStorage.getItem('bb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body class="course">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Ouvrir le sommaire"><i data-ic="menu"></i></button>
+  <a class="brand" href="index.html"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="17" r="2" fill="#fff"/><circle cx="10" cy="12.5" r="2" fill="#fff" opacity=".85"/><circle cx="15" cy="11" r="2" fill="#fff" opacity=".85"/><circle cx="19" cy="6" r="2" fill="#fff"/><path d="M3 19.5 21 4.5" stroke="#96CD32" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div>ANOVA à un facteur<small>Parcours Black Belt Lean Six Sigma</small></div></a>
+  <a class="nav-menu" href="index.html" title="Retour au menu des cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Menu des cours</span></a>
+  <div class="spacer"></div>
+  <div class="course-switch" id="courseSwitch"><button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="t">Cours 3 / 5</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="course-pop"></div></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Basculer le thème"><i data-ic="moon"></i><span id="themeLbl">Sombre</span></button>
+  <div class="progress-top" id="progTop"></div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <h6>Sommaire</h6>
+  <ul class="toc" id="toc"></ul>
+  <div class="side-card">
+    <div class="ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line-2)" stroke-width="5"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .2s"/></svg>
+    <div><b id="readPct">0 %</b><br>du cours parcouru</div></div>
+  </div>
+  <div class="side-card" style="font-size:13px;color:var(--muted)"><b style="color:var(--text)">Astuce</b><br>Tous les graphiques sont manipulables. Survolez les points pour lire les valeurs, et téléchargez chaque jeu de données en CSV pour refaire l'exercice dans Excel ou Minitab.</div>
+  <a class="side-card" href="index.html" style="display:block;font-size:13px;font-weight:700;color:var(--blue)">← Menu des cours</a>
+</aside>
+<main><div class="content">
+<section class="hero" id="top">
+  <svg class="deco" viewBox="0 0 500 400" preserveAspectRatio="xMaxYMid slice" id="heroSvg"></svg>
+  <span class="eyebrow"><i></i>Module Black Belt · Phase Analyser</span>
+  <h1>Comparer plusieurs moyennes avec l'<span>ANOVA</span></h1>
+  <p class="lead">Décomposition SCT = SCInter + SCIntra, test F, hypothèses, comparaisons multiples de Tukey et Fisher, lien avec la régression, Kruskal-Wallis et taille d'effet.</p>
+  <div class="cta"><a class="btn btn-white" href="#s1">Commencer le cours <i data-ic="arrow"></i></a><a class="btn btn-ghost-w" href="#memoSec">Fiche mémo</a><a class="btn btn-ghost-w" href="index.html">Menu des cours</a></div>
+  <div class="stats"><div><b>11</b>chapitres</div><div><b>8</b>labs interactifs</div><div><b>6</b>modules Minitab · Excel</div><div><b>10</b>questions de quiz</div></div>
+</section>
+<!-- ============ 1 ============ -->
+<section class="chap" id="s1" data-title="Pourquoi l'ANOVA ?">
+  <div class="chap-head"><div class="chap-num">1</div><div><div class="kicker">Les fondamentaux</div><h2>Pourquoi l'ANOVA plutôt qu'une série de tests t ?</h2></div></div>
+  <p class="lede">L'analyse de la variance (ANOVA) à un facteur compare les moyennes de trois groupes ou plus (agences, prestataires, équipes, méthodes) en un seul test. Le facteur est la variable qui définit les groupes ; ses valeurs sont les <b>niveaux</b>.</p>
+  <div class="dmaic"><div><b>D</b>Définir</div><div class="half"><b>M</b>Mesurer</div><div class="on"><b>A</b>Analyser</div><div class="on"><b>I</b>Innover</div><div><b>C</b>Contrôler</div></div>
+  <div class="grid2">
+    <div class="card"><span class="badge warn">Le piège des tests t multiples</span><p style="margin:10px 0 0;font-size:15px">Avec 4 agences, il y a 6 paires à comparer. Six tests t à 5 % donnent jusqu'à <b>1 − 0,95⁶ ≈ 26 %</b> de risque d'au moins une fausse alerte (borne atteinte si les tests étaient indépendants). Avec 5 prestataires (10 paires) : jusqu'à 40 %.</p></div>
+    <div class="card"><span class="badge ok">La réponse de l'ANOVA</span><p style="margin:10px 0 0;font-size:15px">Un test global F au risque α : <b>H₀ : µ₁ = µ₂ = … = µ<sub>k</sub></b> contre H₁ : au moins une moyenne diffère. Si H₀ est rejetée, les <b>comparaisons multiples</b> (Tukey) disent lesquelles, en contrôlant le risque global.</p></div>
+  </div>
+  <div class="formula"><span class="lbl">Modèle de l'ANOVA à un facteur</span>y<sub>ij</sub> = µ + τ<sub>i</sub> + ε<sub>ij</sub>, &nbsp; ε<sub>ij</sub> ~ N(0, σ²) &nbsp; (groupe i, observation j)</div>
+  <div class="callout"><div class="ci">i</div><p>Malgré son nom, l'ANOVA compare des <b>moyennes</b>. Elle le fait en comparant deux estimations de la variance : celle qui vient des écarts entre groupes et celle qui vient des écarts à l'intérieur des groupes.</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chap" id="s2" data-title="SCT = SCInter + SCIntra">
+  <div class="chap-head"><div class="chap-num">2</div><div><div class="kicker">Le cœur de la méthode</div><h2>Décomposer la variation : SCT = SCInter + SCIntra</h2></div></div>
+  <p class="lede">La variation totale des données se partage en deux : la part expliquée par les différences entre les moyennes des groupes, et la part résiduelle due à la dispersion à l'intérieur de chaque groupe.</p>
+  <div class="formula"><span class="lbl">Décomposition des sommes des carrés</span>Σ<sub>i,j</sub> (y<sub>ij</sub> − ȳ)² &nbsp;=&nbsp; Σ<sub>i</sub> n<sub>i</sub> (ȳ<sub>i</sub> − ȳ)² &nbsp;+&nbsp; Σ<sub>i,j</sub> (y<sub>ij</sub> − ȳ<sub>i</sub>)² &nbsp;&nbsp; soit &nbsp; SCT = SCInter + SCIntra</div>
+  <div class="lab" id="labSS">
+    <div class="lab-head"><span class="lab-badge">Lab 1</span><h4>Écartez les moyennes ou augmentez la dispersion : regardez F réagir</h4><span class="tag-fict">simulation · 3 groupes de 10</span></div>
+    <div class="lab-body"><div class="lab-grid">
+      <div><div class="chart-wrap"><canvas class="chart" id="cvSS" style="height:330px"></canvas></div>
+        <div class="legend"><span><i style="background:var(--green)"></i>Moyenne générale ȳ</span><span><i style="background:var(--text)"></i>Moyenne du groupe ȳ<sub>i</sub></span></div>
+        <div class="chart-title" style="margin-top:12px">Part de la variation totale</div><div class="chart-wrap"><canvas class="chart" id="cvSSBar" style="height:70px"></canvas></div>
+        <div class="toolbar"><button class="tbtn" id="ssNew"><i data-ic="refresh"></i>Nouveau tirage</button></div></div>
+      <div>
+        <div class="range"><div class="rl"><span>Moyenne du groupe A</span><output id="m1Out"></output></div><input type="range" id="m1" min="35" max="65" step="0.5" value="48"></div>
+        <div class="range"><div class="rl"><span>Moyenne du groupe B</span><output id="m2Out"></output></div><input type="range" id="m2" min="35" max="65" step="0.5" value="50"></div>
+        <div class="range"><div class="rl"><span>Moyenne du groupe C</span><output id="m3Out"></output></div><input type="range" id="m3" min="35" max="65" step="0.5" value="55"></div>
+        <div class="range"><div class="rl"><span>Dispersion intra-groupe σ</span><output id="sdOut"></output></div><input type="range" id="sd" min="1" max="15" step="0.5" value="5"></div>
+        <div class="stats-panel" id="ssStats"></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>SCInter grande</h4><p style="margin:0;font-size:15px;color:var(--muted)">Les moyennes des groupes s'éloignent de la moyenne générale : le facteur « explique » de la variation.</p></div>
+    <div class="card"><h4>SCIntra grande</h4><p style="margin:0;font-size:15px;color:var(--muted)">Beaucoup de bruit dans chaque groupe : les écarts entre moyennes peuvent être dus au hasard.</p></div>
+    <div class="card"><h4>F = CMInter / CMIntra</h4><p style="margin:0;font-size:15px;color:var(--muted)">Le rapport des deux, corrigé des degrés de liberté. Sous H₀, F vaut environ 1.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chap" id="s3" data-title="Table d'ANOVA et test F">
+  <div class="chap-head"><div class="chap-num">3</div><div><div class="kicker">Lire le résultat</div><h2>La table d'ANOVA et le test F</h2></div></div>
+  <div class="tbl-wrap"><table class="t">
+    <thead><tr><th>Source</th><th>DL</th><th>Somme des carrés</th><th>Carré moyen</th><th>F</th><th>p</th></tr></thead>
+    <tbody><tr><td>Facteur (inter)</td><td>k − 1</td><td>SCInter</td><td>CMInter = SCInter/(k − 1)</td><td>CMInter/CMIntra</td><td>P(F<sub>k−1 ; N−k</sub> &gt; F)</td></tr>
+    <tr><td>Erreur (intra)</td><td>N − k</td><td>SCIntra</td><td>CMIntra = SCIntra/(N − k)</td><td></td><td></td></tr>
+    <tr><td>Total</td><td>N − 1</td><td>SCT</td><td></td><td></td><td></td></tr></tbody></table></div>
+  <div class="lab" id="labF">
+    <div class="lab-head"><span class="lab-badge">Lab 2</span><h4>Table d'ANOVA calculée et loi F : où tombe la statistique ?</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span class="pill-label">Données</span><div class="seg" id="fSet"><button data-v="agences" class="on">Durée d'intervention × 4 agences</button><button data-v="presta">Temps d'élagage × 5 prestataires</button></div></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="tbl-wrap"><table class="t" id="fTab"></table></div><div class="res-grid" id="fRes"></div></div>
+        <div><div class="chart-wrap"><canvas class="chart md" id="cvF"></canvas></div><div class="legend"><span><i style="background:var(--text)"></i>Densité de F sous H₀</span><span><i style="background:var(--red)"></i>Zone de rejet à 5 %</span><span><i style="background:var(--blue)"></i>F observé</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div data-tool="anova"></div>
+  <div class="grid2">
+    <div class="card"><h4>R² = η² = SCInter / SCT</h4><p style="margin:0;font-size:15px;color:var(--muted)">Part de la variation expliquée par le facteur (taille d'effet). ω² corrige le biais optimiste de η² pour les petits échantillons.</p></div>
+    <div class="card"><h4>S = √CMIntra</h4><p style="margin:0;font-size:15px;color:var(--muted)">Écart type regroupé : la dispersion commune estimée à l'intérieur des groupes. C'est lui qui sert aux intervalles des moyennes et à Tukey.</p></div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chap" id="s4" data-title="Visualiser les groupes">
+  <div class="chap-head"><div class="chap-num">4</div><div><div class="kicker">Toujours tracer</div><h2>Boîtes à moustaches, valeurs individuelles et intervalles</h2></div></div>
+  <p class="lede">Avant tout calcul, regardez les groupes : position, dispersion, asymétrie, valeurs aberrantes. Trois graphiques se complètent.</p>
+  <div class="lab" id="labG">
+    <div class="lab-head"><span class="lab-badge">Lab 3</span><h4>Trois façons de voir les mêmes données</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><div class="seg" id="gSet"><button data-v="agences" class="on">4 agences</button><button data-v="presta">5 prestataires</button></div><div class="seg" id="gType"><button data-v="box" class="on">Boîtes à moustaches</button><button data-v="ind">Valeurs individuelles</button><button data-v="ci">Intervalles des moyennes (IC 95 %)</button></div></div>
+      <div class="chart-wrap"><canvas class="chart" id="cvG" style="height:340px"></canvas></div>
+      <p class="hint" id="gTxt" style="margin-top:10px"></p>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>Boîte à moustaches</h4><p style="margin:0;font-size:15px;color:var(--muted)">Médiane, quartiles, valeurs aberrantes (×). Idéale pour comparer dispersion et asymétrie.</p></div>
+    <div class="card"><h4>Valeurs individuelles</h4><p style="margin:0;font-size:15px;color:var(--muted)">Montre chaque point : indispensable avec de petits groupes, où une boîte est trompeuse.</p></div>
+    <div class="card"><h4>Intervalles des moyennes</h4><p style="margin:0;font-size:15px;color:var(--muted)">IC à 95 % de chaque moyenne avec l'écart type regroupé. Attention : des IC qui se chevauchent n'impliquent pas l'absence de différence.</p></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chap" id="s5" data-title="Hypothèses et résidus">
+  <div class="chap-head"><div class="chap-num">5</div><div><div class="kicker">Valider avant de conclure</div><h2>Hypothèses : normalité, égalité des variances, indépendance</h2></div></div>
+  <p class="lede">Comme la régression, l'ANOVA repose sur des résidus e<sub>ij</sub> = y<sub>ij</sub> − ȳ<sub>i</sub> indépendants, normaux et de même variance dans tous les groupes. On les vérifie sur les graphiques des résidus et par des tests.</p>
+  <div class="grid3">
+    <div class="card"><span class="badge blue">Indépendance</span><p style="margin:10px 0 0;font-size:15px">Plan de collecte, ordre aléatoire, graphique des résidus dans l'ordre des observations.</p></div>
+    <div class="card"><span class="badge blue">Normalité des résidus</span><p style="margin:10px 0 0;font-size:15px">Droite de Henry, Anderson-Darling. L'ANOVA est robuste si les groupes sont équilibrés et n ≥ 15 par groupe environ.</p></div>
+    <div class="card"><span class="badge blue">Égalité des variances</span><p style="margin:10px 0 0;font-size:15px"><b>Bartlett</b> (données normales) ou <b>Levene</b> (robuste). Si elles diffèrent : ANOVA de Welch et Games-Howell.</p></div>
+  </div>
+  <div class="lab" id="labRes">
+    <div class="lab-head"><span class="lab-badge">Lab 4</span><h4>Résidus et tests d'égalité des variances : dégradez une agence</h4><span class="tag-fict">données fictives pédagogiques · 4 agences</span></div>
+    <div class="lab-body">
+      <div class="range" style="max-width:520px"><div class="rl"><span>Multiplier la dispersion de l'agence Est par</span><output id="kEstOut"></output></div><input type="range" id="kEst" min="0.3" max="3" step="0.1" value="1"></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Résidus en fonction des valeurs ajustées (moyennes des groupes)</div><div class="chart-wrap"><canvas class="chart md" id="cvRes1"></canvas></div></div>
+        <div><div class="chart-title">Droite de Henry des résidus</div><div class="chart-wrap"><canvas class="chart md" id="cvRes2"></canvas></div></div>
+      </div>
+      <div class="res-grid" id="resRes"></div>
+      <div id="resV"></div>
+    </div>
+  </div>
+  <div data-tool="eqvar"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chap" id="s6" data-title="Comparaisons multiples">
+  <div class="chap-head"><div class="chap-num">6</div><div><div class="kicker">Lesquelles diffèrent ?</div><h2>Comparaisons multiples : Tukey et Fisher</h2></div></div>
+  <p class="lede">Un F significatif dit « au moins une moyenne diffère », pas laquelle. Les comparaisons multiples examinent toutes les paires en contrôlant le risque.</p>
+  <div>
+    <div class="formula"><span class="lbl">Tukey (risque global α sur toutes les paires)</span>|ȳ<sub>i</sub> − ȳ<sub>j</sub>| &gt; q<sub>1−α ; k ; N−k</sub> · √[ CMIntra/2 · (1/n<sub>i</sub> + 1/n<sub>j</sub>) ]</div>
+    <div class="formula"><span class="lbl">Fisher LSD (risque α par paire)</span>|ȳ<sub>i</sub> − ȳ<sub>j</sub>| &gt; t<sub>1−α/2 ; N−k</sub> · √[ CMIntra · (1/n<sub>i</sub> + 1/n<sub>j</sub>) ]</div>
+  </div>
+  <div class="lab" id="labTk">
+    <div class="lab-head"><span class="lab-badge">Lab 5</span><h4>Intervalles simultanés et lettres de groupement</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><div class="seg" id="tkSet"><button data-v="agences" class="on">4 agences</button><button data-v="presta">5 prestataires</button></div><div class="seg" id="tkMeth"><button data-v="tukey" class="on">Tukey</button><button data-v="fisher">Fisher</button></div></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Différences de moyennes et intervalles à 95 % (0 = pas de différence)</div><div class="chart-wrap"><canvas class="chart" id="cvTk" style="height:330px"></canvas></div></div>
+        <div><div class="chart-title">Informations de groupement</div><div class="tbl-wrap"><table class="t" id="tkTab"></table></div><p class="hint">Les moyennes qui ne partagent aucune lettre sont significativement différentes.</p><div class="res-grid" id="tkRes"></div></div>
+      </div>
+    </div>
+  </div>
+  <div data-tool="tukey"></div>
+  <div class="callout"><div class="ci">i</div><p><b>Quelle méthode ?</b> Tukey pour comparer toutes les paires (cas le plus courant). Dunnett pour comparer chaque groupe à un témoin. Fisher LSD seulement si le F global est significatif et peu de comparaisons ont été prévues : il ne contrôle pas le risque global. Si les variances diffèrent : Games-Howell.</p></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chap" id="s7" data-title="ANOVA et régression">
+  <div class="chap-head"><div class="chap-num">7</div><div><div class="kicker">Un seul modèle linéaire</div><h2>L'ANOVA est une régression sur variables indicatrices</h2></div></div>
+  <p class="lede">Codez le facteur par k − 1 indicatrices (0/1) et faites une régression : la constante est la moyenne du niveau de référence, chaque coefficient est l'écart d'un niveau à cette référence. Le F, le R² et S sont identiques à ceux de l'ANOVA.</p>
+  <div class="formula"><span class="lbl">Modèle avec la référence « Est »</span>Durée = β<sub>0</sub> + β<sub>1</sub>·Nord + β<sub>2</sub>·Ouest + β<sub>3</sub>·Sud + ε &nbsp; (indicatrices 0/1)</div>
+  <div class="lab" id="labReg">
+    <div class="lab-head"><span class="lab-badge">Lab 6</span><h4>Changez le niveau de référence : les coefficients changent, le modèle non</h4><span class="tag-fict">données fictives pédagogiques · 4 agences</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span class="pill-label">Référence</span><div class="seg" id="refSel"><button data-v="2" class="on">Est</button><button data-v="0">Nord</button><button data-v="3">Ouest</button><button data-v="1">Sud</button></div></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Matrice X (une ligne par agence, extrait)</div><div class="tbl-wrap"><table class="t" id="regX"></table></div></div>
+        <div><div class="chart-title">Coefficients de la régression</div><div class="tbl-wrap"><table class="t" id="regB"></table></div><div class="res-grid" id="regRes"></div></div>
+      </div>
+    </div>
+  </div>
+  <div data-tool="reg"></div>
+  <div class="callout ok"><div class="ci">✓</div><p>Ce lien prépare la <b>régression multiple</b> et les plans d'expériences : un facteur qualitatif (zone, prestataire) entre dans un modèle de régression sous forme d'indicatrices, à côté de X continus.</p></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chap" id="s8" data-title="Kruskal-Wallis et taille d'effet">
+  <div class="chap-head"><div class="chap-num">8</div><div><div class="kicker">Robustesse et importance</div><h2>Kruskal-Wallis, et la taille de l'effet</h2></div></div>
+  <p class="lede">Si les résidus sont franchement non normaux avec de petits groupes, ou en présence de valeurs aberrantes, le test de Kruskal-Wallis compare les rangs plutôt que les moyennes. Dans tous les cas, accompagnez p d'une mesure de taille d'effet.</p>
+  <div class="grid2">
+    <div class="formula" style="margin:0"><span class="lbl">Kruskal-Wallis</span>H = <span class="frac"><span>12</span><span>N(N + 1)</span></span> Σ <span class="frac"><span>R<sub>i</sub>²</span><span>n<sub>i</sub></span></span> − 3(N + 1) &nbsp; ~ χ²<sub>k−1</sub></div>
+    <div class="formula" style="margin:0"><span class="lbl">Tailles d'effet</span>η² = <span class="frac"><span>SCInter</span><span>SCT</span></span> &nbsp; ; &nbsp; ω² = <span class="frac"><span>SCInter − (k − 1)·CMIntra</span><span>SCT + CMIntra</span></span></div>
+  </div>
+  <div class="lab" id="labKW">
+    <div class="lab-head"><span class="lab-badge">Lab 7</span><h4>ANOVA et Kruskal-Wallis face à une valeur aberrante</h4><span class="tag-fict">données fictives pédagogiques · 5 prestataires</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><label class="switch"><input type="checkbox" id="kwOut"> Ajouter une valeur aberrante (une portée à 95 min chez le prestataire C)</label></div>
+      <div class="grid2" style="align-items:start"><div><div class="chart-wrap"><canvas class="chart md" id="cvKW"></canvas></div></div><div><div class="res-grid" id="kwRes" style="margin-top:0"></div></div></div>
+      <p class="hint" id="kwTxt"></p>
+    </div>
+  </div>
+  <div data-tool="kw"></div>
+  <div class="tbl-wrap"><table class="t left wrap"><thead><tr><th>η²</th><th>Lecture usuelle (repères de Cohen)</th></tr></thead><tbody><tr><td>≈ 0,01</td><td>Effet faible</td></tr><tr><td>≈ 0,06</td><td>Effet moyen</td></tr><tr><td>≥ 0,14</td><td>Effet fort. À confronter toujours à l'enjeu métier, en minutes ou en euros.</td></tr></tbody></table></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chap" id="s9" data-title="Cas pratique Enedis">
+  <div class="chap-head"><div class="chap-num">9</div><div><div class="kicker">Mise en situation</div><h2>Cas pratique : productivité des prestataires d'élagage</h2></div></div>
+  <p class="lede">Le temps d'élagage par portée varie fortement d'un chantier à l'autre. Le projet cherche à savoir si le prestataire est un X significatif, et lequel s'écarte. <span class="tag-fict">données fictives pédagogiques</span></p>
+  <div class="stepper" id="casSteps">
+    <button data-v="d" class="on"><b>D</b><span>Définir</span></button><button data-v="m"><b>M</b><span>Mesurer</span></button><button data-v="a"><b>A</b><span>Analyser</span></button><button data-v="i"><b>I</b><span>Innover</span></button><button data-v="c"><b>C</b><span>Contrôler</span></button>
+  </div>
+  <div class="card" style="padding:22px 24px">
+    <div class="step-pane on" data-p="d"><h4>Définir</h4><ul class="clean"><li><b>Y</b> : temps d'élagage par portée de ligne HTA (min), hors temps de trajet.</li><li><b>X étudié</b> : prestataire (5 niveaux, A à E).</li><li><b>Question</b> : les temps moyens diffèrent-ils, et lesquels ?</li><li><b>Garde-fou</b> : la sécurité et la qualité d'élagage priment sur la vitesse ; un temps plus court n'est souhaitable qu'à qualité égale.</li></ul></div>
+    <div class="step-pane" data-p="m"><h4>Mesurer</h4><ul class="clean"><li>10 portées par prestataire, tirées au hasard parmi des chantiers de <b>terrain comparable</b> (plaine, densité de végétation moyenne), pour ne pas confondre l'effet prestataire avec l'effet terrain.</li><li>Chronométrage selon une définition opérationnelle commune (début : balisage ; fin : évacuation des rémanents).</li></ul></div>
+    <div class="step-pane" data-p="a"><h4>Analyser</h4><div class="grid2" style="align-items:start"><div><div class="chart-wrap"><canvas class="chart md" id="cvCas"></canvas></div><div class="toolbar"><button class="tbtn" data-csv="presta"><i data-ic="download"></i>CSV des 50 portées</button></div></div><div id="casA"></div></div></div>
+    <div class="step-pane" data-p="i"><h4>Innover : chiffrer le gain</h4>
+      <div class="grid2" style="align-items:start"><div>
+        <div class="range"><div class="rl"><span>Temps moyen visé pour le prestataire D (min)</span><output id="casTOut"></output></div><input type="range" id="casT" min="38" max="53" step="0.5" value="43"></div>
+        <div class="range"><div class="rl"><span>Portées élaguées par D chaque année</span><output id="casNOut"></output></div><input type="range" id="casN" min="500" max="6000" step="100" value="2500"></div>
+        <p class="hint">Leviers identifiés avec D : préparation des accès, matériel adapté, binômes stables. Les pratiques des prestataires les plus rapides sont partagées en retour d'expérience.</p></div>
+        <div class="stats-panel" id="casI"></div></div></div>
+    <div class="step-pane" data-p="c"><h4>Contrôler</h4><ul class="clean"><li>Suivi mensuel du temps par portée par prestataire (carte I-EM), avec contrôle qualité d'élagage associé.</li><li>Nouvelle ANOVA après 6 mois sur un échantillon de même plan : D doit rejoindre le groupe des autres prestataires (même lettre de Tukey).</li></ul></div>
+  </div>
+  <div data-tool="cas"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chap" id="s10" data-title="Pièges, check-list et quiz">
+  <div class="chap-head"><div class="chap-num">10</div><div><div class="kicker">S'entraîner</div><h2>Pièges, check-list et quiz</h2></div></div>
+  <h3 style="margin-top:6px">Les pièges classiques</h3>
+  <div class="grid2" id="pitfalls"></div>
+  <h3>Check-list Black Belt avant de conclure</h3>
+  <div id="checklist"></div>
+  <div class="bar" style="height:10px"><i id="checkBar"></i></div><p class="hint" id="checkTxt" style="margin-top:8px"></p>
+  <h3>Quiz : 10 questions</h3>
+  <div class="quiz-wrap"><div id="quiz"></div>
+  <div class="score"><div><div style="font-size:12px;color:var(--muted);font-weight:600">Score</div><div class="big" id="score">0 / 10</div></div><div class="bar"><i id="scoreBar"></i></div><button class="tbtn" id="quizReset">Recommencer</button></div></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chap" id="s11" data-title="Fiche mémo">
+  <div class="chap-head"><div class="chap-num">11</div><div><div class="kicker">À garder sous la main</div><h2>Fiche mémo de l'ANOVA, Minitab et Excel</h2></div></div>
+  <div class="memo" id="memo"></div>
+  <h3>Correspondance Minitab et Excel</h3>
+  <div class="tbl-wrap"><table class="t left" id="corresp"></table></div>
+  <div class="toolbar"><button class="tbtn primary" onclick="window.print()"><i data-ic="print"></i>Imprimer le cours</button></div>
+</section>
+
+<div class="next-prev" id="nextPrev"></div>
+<div class="footer"><span>Parcours Black Belt Lean Six Sigma · Toutes les données sont fictives et pédagogiques.</span><span>Libellés Minitab en version française ; ils peuvent varier légèrement selon la version.</span></div>
+</div></main></div>
+<div id="tip"></div><div id="toast"></div>
+<script>const COURSES=[{"slug": "ic", "file": "ic-moyenne-puissance.html", "n": "1", "title": "IC de la moyenne et puissance", "sub": "Estimer µ à 95 % et dimensionner un essai", "color": "#1423DC"}, {"slug": "tests", "file": "tests-hypothese.html", "n": "2", "title": "Tests d'hypothèse", "sub": "Choisir, réaliser et interpréter un test", "color": "#4b2bd8"}, {"slug": "anova", "file": "anova-un-facteur.html", "n": "3", "title": "ANOVA à un facteur", "sub": "Comparer plus de deux moyennes", "color": "#0e7c86"}, {"slug": "regression", "file": "regression-lineaire.html", "n": "4", "title": "Régression linéaire simple", "sub": "Modéliser Y = f(X)", "color": "#232873"}, {"slug": "rm", "file": "regression-multiple.html", "n": "5", "title": "Régression linéaire multiple", "sub": "Plusieurs X, un modèle robuste", "color": "#5f8f14"}];const PAGE_SLUG="anova";</script>
+<script src="assets/core.js"></script>
+<script src="assets/data-anova.js"></script>
+<script>readColors();</script>
+<script src="assets/page-anova.js"></script>
+</body>
+</html>

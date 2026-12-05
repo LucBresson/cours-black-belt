@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Régression linéaire simple · Parcours Black Belt Lean Six Sigma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231423DC'/%3E%3Cpath d='M4 19 20 5' stroke='%2396CD32' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<script>try{if(localStorage.getItem('bb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body class="course">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Ouvrir le sommaire"><i data-ic="menu"></i></button>
+  <a class="brand" href="index.html"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="17" r="2" fill="#fff"/><circle cx="10" cy="12.5" r="2" fill="#fff" opacity=".85"/><circle cx="15" cy="11" r="2" fill="#fff" opacity=".85"/><circle cx="19" cy="6" r="2" fill="#fff"/><path d="M3 19.5 21 4.5" stroke="#96CD32" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div>Régression linéaire simple<small>Parcours Black Belt Lean Six Sigma</small></div></a>
+  <a class="nav-menu" href="index.html" title="Retour au menu des cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Menu des cours</span></a>
+  <div class="spacer"></div>
+  <div class="course-switch" id="courseSwitch"><button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="t">Cours 4 / 5</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="course-pop"></div></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Basculer le thème"><i data-ic="moon"></i><span id="themeLbl">Sombre</span></button>
+  <div class="progress-top" id="progTop"></div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <h6>Sommaire</h6>
+  <ul class="toc" id="toc"></ul>
+  <div class="side-card">
+    <div class="ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line-2)" stroke-width="5"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .2s"/></svg>
+    <div><b id="readPct">0 %</b><br>du cours parcouru</div></div>
+  </div>
+  <div class="side-card" style="font-size:13px;color:var(--muted)"><b style="color:var(--text)">Astuce</b><br>Tous les graphiques sont manipulables. Survolez les points pour lire les valeurs, et téléchargez chaque jeu de données en CSV pour refaire l'exercice dans Excel ou Minitab.</div>
+  <a class="side-card" href="index.html" style="display:block;font-size:13px;font-weight:700;color:var(--blue)">← Menu des cours</a>
+</aside>
+<main><div class="content">
+<section class="hero" id="top">
+  <svg class="deco" viewBox="0 0 500 400" preserveAspectRatio="xMaxYMid slice" id="heroSvg"></svg>
+  <span class="eyebrow"><i></i>Module Black Belt · Phase Analyser</span>
+  <h1>Comprendre la <span>régression linéaire</span>, par la pratique</h1>
+  <p class="lead">De la corrélation à la régression multiple : modéliser Y = f(X), tester, diagnostiquer et passer à l'action. Avec des exemples interactifs, un cas Enedis et des modules Minitab et Excel.</p>
+  <div class="cta"><a class="btn btn-white" href="#s1">Commencer le cours <i data-ic="arrow"></i></a><a class="btn btn-ghost-w" href="#memoSec">Fiche mémo</a><a class="btn btn-ghost-w" href="index.html">Menu des cours</a></div>
+  <div class="stats"><div><b>11</b>chapitres</div><div><b>9</b>labs interactifs</div><div><b>5</b>modules Minitab · Excel</div><div><b>10</b>questions de quiz</div></div>
+</section>
+<!-- ============ 1 ============ -->
+<section class="chap" id="s1" data-title="Pourquoi la régression ?">
+  <div class="chap-head"><div class="chap-num">1</div><div><div class="kicker">Les fondamentaux</div><h2>Pourquoi la régression en Lean Six Sigma ?</h2></div></div>
+  <p class="lede">Tout projet DMAIC cherche à expliquer une sortie Y par quelques entrées X. La régression transforme cette intuition en un modèle chiffré, testé et utilisable.</p>
+  <div class="dmaic"><div><b>D</b>Définir</div><div class="half"><b>M</b>Mesurer</div><div class="on"><b>A</b>Analyser</div><div class="half"><b>I</b>Innover</div><div><b>C</b>Contrôler</div></div>
+  <div class="formula"><span class="lbl">L'équation du Black Belt</span>Y = f(X<sub>1</sub>, X<sub>2</sub>, …, X<sub>k</sub>) + ε</div>
+  <div class="grid3">
+    <div class="card hov"><div class="ic"><i data-ic="target"></i></div><h4>Quantifier</h4><p style="margin:0;font-size:15px;color:var(--muted)">De combien Y varie-t-il quand X augmente d'une unité ? La pente répond, avec son incertitude.</p></div>
+    <div class="card hov"><div class="ic"><i data-ic="check"></i></div><h4>Valider</h4><p style="margin:0;font-size:15px;color:var(--muted)">Le X candidat issu de l'Ishikawa est-il vraiment significatif, ou l'effet observé est-il dû au hasard ?</p></div>
+    <div class="card hov"><div class="ic"><i data-ic="spark"></i></div><h4>Prédire et optimiser</h4><p style="margin:0;font-size:15px;color:var(--muted)">En phase Innover, le modèle sert à fixer les réglages de X qui placent Y dans les spécifications.</p></div>
+  </div>
+  <h3>Corrélation n'est pas causalité</h3>
+  <p>Une régression mesure une <b>association</b> statistique. Elle ne prouve jamais à elle seule que X provoque Y. Trois pièges classiques :</p>
+  <div class="grid3">
+    <div class="card"><span class="badge warn">Variable cachée</span><p style="margin:10px 0 0;font-size:15px">Les ventes de glaces et les noyades sont corrélées : c'est la chaleur qui pilote les deux.</p></div>
+    <div class="card"><span class="badge warn">Causalité inverse</span><p style="margin:10px 0 0;font-size:15px">Plus d'interventions sur un départ ne cause pas les incidents : ce sont les incidents qui déclenchent les interventions.</p></div>
+    <div class="card"><span class="badge warn">Coïncidence</span><p style="margin:10px 0 0;font-size:15px">Avec assez de variables testées, certaines finissent par être corrélées par pur hasard.</p></div>
+  </div>
+  <div class="callout"><div class="ci">i</div><p>Pour conclure à une cause, il faut un <b>mécanisme physique plausible</b>, une chronologie cohérente et, idéalement, une <b>expérimentation</b> (plan d'expériences) où l'on fait varier X soi-même. Les données d'observation donnent des pistes, le plan d'expériences les confirme.</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chap" id="s2" data-title="Corrélation">
+  <div class="chap-head"><div class="chap-num">2</div><div><div class="kicker">Mesurer le lien</div><h2>La corrélation de Pearson</h2></div></div>
+  <p class="lede">Le coefficient r mesure l'intensité et le sens d'une relation <b>linéaire</b> entre deux variables continues. Il varie de −1 à +1.</p>
+  <div class="formula"><span class="lbl">Coefficient de corrélation</span>r = <span class="frac"><span>Σ (x<sub>i</sub> − <span class="ov">x</span>)(y<sub>i</sub> − ȳ)</span><span>√[ Σ (x<sub>i</sub> − <span class="ov">x</span>)² · Σ (y<sub>i</sub> − ȳ)² ]</span></span> &nbsp;&nbsp; et &nbsp; R² = r² (en régression simple)</div>
+  <div class="lab" id="labCorr">
+    <div class="lab-head"><span class="lab-badge">Lab 1</span><h4>Faites varier la corrélation et observez le nuage</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body"><div class="lab-grid">
+      <div><div class="chart-wrap"><canvas class="chart" id="cvCorr"></canvas></div>
+        <div class="toolbar"><button class="tbtn primary" id="corrNew"><i data-ic="refresh"></i>Nouveau tirage</button><label class="switch"><input type="checkbox" id="corrLine"> Droite de régression</label><span class="spacer" style="flex:1"></span><button class="tbtn" data-csv="corr"><i data-ic="download"></i>CSV</button></div></div>
+      <div>
+        <div class="range"><div class="rl"><span>Corrélation visée ρ</span><output id="rhoOut">0,70</output></div><input type="range" id="rho" min="-1" max="1" step="0.05" value="0.7"></div>
+        <div class="range"><div class="rl"><span>Taille d'échantillon n</span><output id="nOut">40</output></div><input type="range" id="nCorr" min="8" max="200" step="1" value="40"></div>
+        <div class="stats-panel">
+          <div class="stat accent"><div class="k">r mesuré sur l'échantillon</div><div class="v" id="rVal">—</div></div>
+          <div class="stat"><div class="k">R² = r²</div><div class="v sm" id="r2Val">—</div><div class="bar"><i id="r2Bar"></i></div></div>
+          <div class="stat"><div class="k">Lecture</div><div class="v sm" id="rTxt">—</div></div>
+          <div class="stat"><div class="k">Valeur de p (H₀ : ρ = 0)</div><div class="v sm" id="rP">—</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:12px">Avec un petit n, le r mesuré s'écarte beaucoup du ρ visé : c'est la variabilité d'échantillonnage. Augmentez n pour la voir diminuer.</p>
+    </div>
+  </div>
+  <h3>Le quartet d'Anscombe : toujours tracer les données</h3>
+  <p>Ces quatre jeux de données (Anscombe, 1973) ont la même moyenne, la même variance, le même r ≈ 0,82 et la même droite ŷ ≈ 3,00 + 0,50 x. Pourtant, ils racontent quatre histoires totalement différentes.</p>
+  <div class="grid4" id="anscombe"></div>
+  <div class="callout warn"><div class="ci">!</div><p>Un r élevé ne garantit ni la linéarité ni l'absence de point aberrant. <b>Règle Black Belt : jamais de coefficient sans graphique.</b> Le jeu II est une courbe, le III est faussé par un seul point, et le IV n'existe que grâce à un point isolé.</p></div>
+  <div data-tool="corr"></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chap" id="s3" data-title="Régression simple">
+  <div class="chap-head"><div class="chap-num">3</div><div><div class="kicker">Le modèle</div><h2>Régression simple et moindres carrés</h2></div></div>
+  <p class="lede">On cherche la droite qui passe « au plus près » des points. Le critère retenu : minimiser la <b>somme des carrés des écarts verticaux</b> (les résidus).</p>
+  <div class="grid2">
+    <div class="formula" style="margin:0"><span class="lbl">Modèle</span>Y = β<sub>0</sub> + β<sub>1</sub>X + ε, &nbsp; ε ~ N(0, σ²)</div>
+    <div class="formula" style="margin:0"><span class="lbl">Critère des moindres carrés</span>min SCE = Σ (y<sub>i</sub> − ŷ<sub>i</sub>)²</div>
+  </div>
+  <div class="formula"><span class="lbl">Solution</span>b<sub>1</sub> = <span class="frac"><span>Σ (x<sub>i</sub> − <span class="ov">x</span>)(y<sub>i</sub> − ȳ)</span><span>Σ (x<sub>i</sub> − <span class="ov">x</span>)²</span></span> &nbsp; ; &nbsp; b<sub>0</sub> = ȳ − b<sub>1</sub> <span class="ov">x</span> &nbsp; ; &nbsp; ŷ = b<sub>0</sub> + b<sub>1</sub>x</div>
+  <div class="lab" id="lab1">
+    <div class="lab-head"><span class="lab-badge">Lab 2</span><h4>Construisez votre nuage : la droite se recalcule en direct</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <p class="hint"><span class="kbd">Clic</span> sur une zone vide : ajouter un point · <span class="kbd">Glisser</span> : déplacer · <span class="kbd">Double-clic</span> ou mode gomme : supprimer</p>
+      <div class="lab-grid">
+        <div><div class="chart-wrap"><canvas class="chart" id="cv1" style="height:400px"></canvas></div>
+          <div class="toolbar">
+            <button class="tbtn" id="l1Reset"><i data-ic="refresh"></i>Réinitialiser</button>
+            <button class="tbtn" id="l1Rand"><i data-ic="spark"></i>Nuage aléatoire</button>
+            <button class="tbtn" id="l1Erase"><i data-ic="erase"></i>Gomme</button>
+            <label class="switch"><input type="checkbox" id="l1Res" checked> Résidus</label>
+            <label class="switch"><input type="checkbox" id="l1Sq"> Carrés</label>
+            <button class="tbtn" data-csv="lab1" style="margin-left:auto"><i data-ic="download"></i>CSV</button>
+          </div></div>
+        <div class="stats-panel">
+          <div class="stat accent"><div class="k">Équation de la droite</div><div class="eq" id="l1Eq">—</div></div>
+          <div class="stat"><div class="k">R²</div><div class="v" id="l1R2">—</div><div class="bar"><i id="l1R2Bar"></i></div></div>
+          <div class="stat"><div class="k">R² ajusté</div><div class="v sm" id="l1R2a">—</div></div>
+          <div class="stat"><div class="k">S (écart type des résidus)</div><div class="v sm" id="l1S">—</div></div>
+          <div class="stat"><div class="k">SCE · n</div><div class="v sm" id="l1Sce">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>R² <span class="badge blue">coefficient de détermination</span></h4><p style="margin:0;font-size:15px">Part de la variation de Y expliquée par le modèle : R² = SCR / SCT. À 85 %, il reste 15 % de variation non expliquée.</p></div>
+    <div class="card"><h4>R² ajusté</h4><p style="margin:0;font-size:15px">Pénalise le nombre de prédicteurs : 1 − (SCE/(n−p))/(SCT/(n−1)). Indispensable pour comparer des modèles de tailles différentes.</p></div>
+    <div class="card"><h4>S</h4><p style="margin:0;font-size:15px">Écart type des résidus, dans l'unité de Y : √(SCE/(n−2)). C'est l'erreur « typique » d'une prédiction.</p></div>
+  </div>
+  <div class="lab" id="lab2">
+    <div class="lab-head"><span class="lab-badge">Lab 3</span><h4>Ajustez la droite à la main… puis comparez à l'optimum</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body"><div class="lab-grid">
+      <div><div class="chart-wrap"><canvas class="chart" id="cv2"></canvas></div></div>
+      <div>
+        <div class="range"><div class="rl"><span>Ordonnée à l'origine b₀</span><output id="b0Out"></output></div><input type="range" id="b0" min="-20" max="100" step="0.5" value="70"></div>
+        <div class="range"><div class="rl"><span>Pente b₁</span><output id="b1Out"></output></div><input type="range" id="b1" min="0" max="5" step="0.02" value="1.2"></div>
+        <div class="stats-panel">
+          <div class="stat"><div class="k">Votre SCE</div><div class="v" id="l2Sce">—</div></div>
+          <div class="stat green"><div class="k">SCE minimale (moindres carrés)</div><div class="v sm" id="l2Opt">—</div></div>
+          <div class="stat"><div class="k">Qualité de votre ajustement</div><div class="v sm" id="l2Pct">—</div><div class="bar"><i id="l2Bar"></i></div></div>
+        </div>
+        <div class="toolbar"><button class="tbtn primary" id="l2Reveal"><i data-ic="eye"></i>Révéler l'optimum</button><button class="tbtn" id="l2Again">Rejouer</button></div>
+      </div>
+    </div></div>
+  </div>
+  <div data-tool="simple"></div>
+</section>
+<!-- ============ 4 ============ -->
+<section class="chap" id="s4" data-title="Inférence">
+  <div class="chap-head"><div class="chap-num">4</div><div><div class="kicker">Tester et estimer</div><h2>Inférence : la pente est-elle significative ?</h2></div></div>
+  <p class="lede">Les coefficients sont calculés sur un échantillon. Avec d'autres données, on obtiendrait une autre droite. L'inférence dit si l'effet de X est <b>réel</b> et avec quelle <b>précision</b> on le connaît.</p>
+  <div class="callout ok"><div class="ci">↻</div><p>Tous les résultats ci-dessous sont <b>calculés en direct à partir du nuage du Lab 2</b>. Remontez déplacer des points, puis revenez : tableaux et graphiques se mettent à jour.</p></div>
+  <div>
+    <div class="formula"><span class="lbl">Test t de la pente · H₀ : β₁ = 0</span>t = <span class="frac"><span>b<sub>1</sub></span><span>ErT(b<sub>1</sub>)</span></span>, &nbsp; ErT(b<sub>1</sub>) = <span class="frac"><span>S</span><span>√Σ(x<sub>i</sub> − <span class="ov">x</span>)²</span></span>, &nbsp; ddl = n − 2</div>
+    <div class="formula"><span class="lbl">Intervalle de confiance de la pente</span>b<sub>1</sub> ± t<sub>1−α/2 ; n−2</sub> · ErT(b<sub>1</sub>)</div>
+  </div>
+  <div class="lab" id="labInf">
+    <div class="lab-head"><span class="lab-badge">Lab 4</span><h4>Test, intervalle de confiance et table d'ANOVA en direct</h4></div>
+    <div class="lab-body">
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Distribution t sous H₀ et statistique observée</div><div class="chart-wrap"><canvas class="chart md" id="cvT"></canvas></div></div>
+        <div class="stats-panel">
+          <div class="stat accent"><div class="k">Décision au risque α = 5 %</div><div class="v sm" id="infDec">—</div></div>
+          <div class="grid2" style="gap:10px"><div class="stat"><div class="k">t observé</div><div class="v sm" id="infT">—</div></div><div class="stat"><div class="k">Valeur de p</div><div class="v sm" id="infP">—</div></div></div>
+          <div class="stat"><div class="k" id="infCiLbl">IC à 95 % de la pente</div><div class="v sm" id="infCi">—</div></div>
+        </div>
+      </div>
+      <h4>Coefficients</h4>
+      <div class="tbl-wrap"><table class="t" id="infCoef"></table></div>
+      <h4>Analyse de variance : SCT = SCR + SCE</h4>
+      <div class="tbl-wrap"><table class="t" id="infAnova"></table></div>
+      <div id="sctBar" style="margin:14px 0 4px"></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>SCT</h4><p style="margin:0;font-size:15px">Variation totale de Y autour de sa moyenne : Σ(y − ȳ)².</p></div>
+    <div class="card"><h4>SCR</h4><p style="margin:0;font-size:15px">Variation expliquée par la droite : Σ(ŷ − ȳ)². Divisée par ses ddl, c'est le CM de régression.</p></div>
+    <div class="card"><h4>SCE</h4><p style="margin:0;font-size:15px">Variation résiduelle : Σ(y − ŷ)². F = CMR / CME suit une loi de Fisher. En simple, F = t².</p></div>
+  </div>
+  <h3>Intervalle de confiance ou intervalle de prédiction ?</h3>
+  <p>Deux questions différentes : « quelle est la <b>durée moyenne</b> pour 30 km ? » (IC de la moyenne, étroit) et « combien durera <b>la prochaine</b> intervention à 30 km ? » (intervalle de prédiction, toujours plus large car il ajoute la variabilité individuelle).</p>
+  <div class="grid2">
+    <div class="formula" style="margin:0;font-size:18px"><span class="lbl">IC de la moyenne en x₀</span>ŷ<sub>0</sub> ± t · S · √( 1/n + (x<sub>0</sub> − <span class="ov">x</span>)² / S<sub>xx</sub> )</div>
+    <div class="formula" style="margin:0;font-size:18px"><span class="lbl">Intervalle de prédiction en x₀</span>ŷ<sub>0</sub> ± t · S · √( <b class="hl">1 +</b> 1/n + (x<sub>0</sub> − <span class="ov">x</span>)² / S<sub>xx</sub> )</div>
+  </div>
+  <div class="lab" id="labBands">
+    <div class="lab-head"><span class="lab-badge">Lab 5</span><h4>Bandes de confiance et de prédiction</h4></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><div class="seg" id="bandType"><button data-v="ci" class="on">IC de la moyenne</button><button data-v="pi">Intervalle de prédiction</button><button data-v="both">Les deux</button></div><div class="seg" id="bandLvl"><button data-v="0.90">90 %</button><button data-v="0.95" class="on">95 %</button><button data-v="0.99">99 %</button></div></div>
+      <div class="chart-wrap"><canvas class="chart" id="cvBands"></canvas></div>
+      <p class="hint" style="margin-top:10px">Survolez le graphique pour lire les bornes en tout point. Les bandes s'évasent loin de <span class="ov">x</span> : on connaît moins bien la droite aux extrémités, et extrapoler hors de la plage observée est risqué.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chap" id="s5" data-title="Hypothèses et résidus">
+  <div class="chap-head"><div class="chap-num">5</div><div><div class="kicker">Valider le modèle</div><h2>Hypothèses et analyse des résidus</h2></div></div>
+  <p class="lede">Les p-values et les intervalles ne sont fiables que si les résidus se comportent bien. Le moyen mnémotechnique : <b>LINE</b>.</p>
+  <div class="grid4">
+    <div class="card hov"><h4 style="color:var(--blue)">L · Linéarité</h4><p style="margin:0;font-size:14px">La relation moyenne entre X et Y est une droite.</p></div>
+    <div class="card hov"><h4 style="color:var(--blue)">I · Indépendance</h4><p style="margin:0;font-size:14px">Les résidus ne dépendent pas les uns des autres (ordre, temps).</p></div>
+    <div class="card hov"><h4 style="color:var(--blue)">N · Normalité</h4><p style="margin:0;font-size:14px">Les résidus suivent une loi normale.</p></div>
+    <div class="card hov"><h4 style="color:var(--blue)">E · Égalité des variances</h4><p style="margin:0;font-size:14px">La dispersion est constante (homoscédasticité).</p></div>
+  </div>
+  <div class="lab" id="labRes">
+    <div class="lab-head"><span class="lab-badge">Lab 6</span><h4>Le graphique « quatre en un » : diagnostiquez chaque scénario</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 14px"><div class="seg" id="scen"><button data-v="ok" class="on">Tout va bien</button><button data-v="nl">Non-linéaire</button><button data-v="het">Hétéroscédasticité</button><button data-v="out">Valeur aberrante</button><button data-v="ac">Autocorrélation</button></div><button class="tbtn" data-csv="scen" style="margin-left:auto"><i data-ic="download"></i>CSV</button></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Données et droite ajustée</div><div class="chart-wrap"><canvas class="chart" id="cvScen" style="height:418px"></canvas></div></div>
+        <div class="mini4">
+          <div class="chart-wrap"><div class="chart-title">Résidus vs ajustés</div><canvas class="chart sm" id="cvR1"></canvas></div>
+          <div class="chart-wrap"><div class="chart-title">Droite de Henry</div><canvas class="chart sm" id="cvR2"></canvas></div>
+          <div class="chart-wrap"><div class="chart-title">Histogramme</div><canvas class="chart sm" id="cvR3"></canvas></div>
+          <div class="chart-wrap"><div class="chart-title">Résidus vs ordre</div><canvas class="chart sm" id="cvR4"></canvas></div>
+        </div>
+      </div>
+      <div class="diag" id="diag"></div>
+    </div>
+  </div>
+  <div data-tool="resid"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chap" id="s6" data-title="Points influents">
+  <div class="chap-head"><div class="chap-num">6</div><div><div class="kicker">Robustesse</div><h2>Valeurs aberrantes, leviers et points influents</h2></div></div>
+  <p class="lede">Un point atypique ne pèse pas toujours sur la droite. Tout dépend de <b>où</b> il se situe : loin en Y, loin en X, ou les deux.</p>
+  <div class="grid3">
+    <div class="card"><span class="badge warn">Valeur aberrante</span><p style="margin:10px 0 6px;font-size:15px">Grand résidu standardisé, |r<sub>i</sub>| &gt; 2. Point loin de la droite en Y.</p><span class="m">r<sub>i</sub> = e<sub>i</sub> / (S√(1 − h<sub>ii</sub>))</span></div>
+    <div class="card"><span class="badge blue">Fort levier</span><p style="margin:10px 0 6px;font-size:15px">X éloigné de <span class="ov">x</span> : h<sub>ii</sub> &gt; 2p/n (alerte) ou 3p/n (Minitab).</p><span class="m">h<sub>ii</sub> = 1/n + (x<sub>i</sub> − <span class="ov">x</span>)² / S<sub>xx</sub></span></div>
+    <div class="card"><span class="badge ko">Point influent</span><p style="margin:10px 0 6px;font-size:15px">Le retirer change nettement la droite. Distance de Cook D<sub>i</sub> &gt; 1 (ou &gt; 4/n).</p><span class="m">D<sub>i</sub> = <span class="frac"><span>r<sub>i</sub>²</span><span>p</span></span>·<span class="frac"><span>h<sub>ii</sub></span><span>1 − h<sub>ii</sub></span></span></span></div>
+  </div>
+  <div class="lab" id="labInfl">
+    <div class="lab-head"><span class="lab-badge">Lab 7</span><h4>Déplacez le point orange et observez son influence</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span style="font-size:13.5px;font-weight:600;color:var(--muted)">Préréglages :</span><div class="seg" id="inflPreset"><button data-v="normal">Ordinaire</button><button data-v="outlier">Aberrant en Y</button><button data-v="lev">Levier « bon »</button><button data-v="infl" class="on">Influent</button></div></div>
+      <div class="lab-grid">
+        <div><div class="chart-wrap"><canvas class="chart" id="cvInfl" style="height:390px"></canvas></div>
+          <p class="hint" style="margin-top:8px"><span style="display:inline-block;width:22px;height:3px;background:var(--blue);border-radius:2px"></span> droite avec le point · <span style="display:inline-block;width:22px;border-top:2px dashed var(--soft)"></span> droite sans le point</p></div>
+        <div class="stats-panel">
+          <div class="stat accent"><div class="k">Diagnostic</div><div class="v sm" id="inflDiag">—</div></div>
+          <div class="stat"><div class="k">Pente avec / sans le point</div><div class="v sm" id="inflSlope">—</div></div>
+          <div class="stat"><div class="k">Levier h<sub>ii</sub> <span id="inflHth"></span></div><div class="v sm" id="inflH">—</div><div class="bar"><i id="inflHBar"></i></div></div>
+          <div class="stat"><div class="k">Résidu standardisé r<sub>i</sub></div><div class="v sm" id="inflR">—</div><div class="bar"><i id="inflRBar"></i></div></div>
+          <div class="stat"><div class="k">Distance de Cook D<sub>i</sub></div><div class="v sm" id="inflD">—</div><div class="bar"><i id="inflDBar"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn"><div class="ci">!</div><p>Ne supprimez jamais un point « parce qu'il gêne ». Cherchez sa <b>cause assignable</b> (erreur de saisie, panne de capteur, événement climatique exceptionnel). Si elle est trouvée et documentée, on peut l'écarter ; sinon, on le garde et on teste la robustesse des conclusions avec et sans lui.</p></div>
+</section>
+<!-- ============ 7 ============ -->
+<section class="chap" id="s7" data-title="Régression multiple">
+  <div class="chap-head"><div class="chap-num">7</div><div><div class="kicker">Plusieurs X</div><h2>Régression multiple</h2></div></div>
+  <p class="lede">Dans la réalité, Y dépend de plusieurs facteurs à la fois. La régression multiple estime l'effet de chaque X <b>toutes choses égales par ailleurs</b>.</p>
+  <div class="grid2">
+    <div class="formula" style="margin:0"><span class="lbl">Modèle</span>Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + … + β<sub>k</sub>X<sub>k</sub> + ε</div>
+    <div class="formula" style="margin:0"><span class="lbl">Écriture matricielle</span>b = (XᵀX)<sup>−1</sup> Xᵀy</div>
+  </div>
+  <div class="grid2">
+    <div class="formula" style="margin:0;font-size:18px"><span class="lbl">Erreur type des coefficients</span>ErT(b<sub>j</sub>) = √( S² · [(XᵀX)<sup>−1</sup>]<sub>jj</sub> )</div>
+    <div class="formula" style="margin:0;font-size:18px"><span class="lbl">Facteur d'inflation de la variance</span>FIV<sub>j</sub> = <span class="frac"><span>1</span><span>1 − R<sub>j</sub>²</span></span></div>
+  </div>
+  <div class="lab" id="labMult">
+    <div class="lab-head"><span class="lab-badge">Lab 8</span><h4>Durée d'intervention : choisissez les prédicteurs</h4><span class="tag-fict">données fictives pédagogiques · n = 40</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 14px"><span style="font-weight:700;font-size:14px">Y = Durée (min) &nbsp;∼</span><div class="chips" id="multChips"></div><button class="tbtn" data-csv="multiple" style="margin-left:auto"><i data-ic="download"></i>CSV</button></div>
+      <div class="stat accent" style="margin-bottom:12px"><div class="k">Équation de régression</div><div class="eq" id="multEq" style="white-space:normal">—</div></div>
+      <div class="tbl-wrap"><table class="t" id="multTbl"></table></div>
+      <div class="grid4" id="multSum" style="margin:12px 0"></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Y observé vs Y ajusté</div><div class="chart-wrap"><canvas class="chart md" id="cvMult"></canvas></div></div>
+        <div><div class="chart-title">Matrice de corrélation</div><div class="tbl-wrap" style="margin-top:6px"><table class="t heat" id="multCorr"></table></div>
+          <p class="hint">Distance et nombre d'appareils sont corrélés (r ≈ 0,6) : c'est de la <b>multicolinéarité</b> modérée, visible dans les FIV.</p></div>
+      </div>
+      <div id="multMsg"></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>Lire un coefficient</h4><p style="margin:0;font-size:15px">« À nombre d'appareils et ancienneté constants, chaque km supplémentaire ajoute b<sub>1</sub> minutes en moyenne. »</p></div>
+    <div class="card"><h4>FIV et multicolinéarité</h4><p style="margin:0;font-size:15px">FIV &lt; 5 : acceptable. 5 à 10 : à surveiller. &gt; 10 : coefficients instables, signes parfois absurdes.</p></div>
+    <div class="card"><h4>Choisir le modèle</h4><p style="margin:0;font-size:15px">Retirez un à un les termes non significatifs (p &gt; 0,05) en suivant le R² ajusté et le R² prévisionnel, sans oublier le sens métier.</p></div>
+  </div>
+  <div data-tool="multiple"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chap" id="s8" data-title="Transformations">
+  <div class="chap-head"><div class="chap-num">8</div><div><div class="kicker">Au-delà de la droite</div><h2>Transformations et modèles polynomiaux</h2></div></div>
+  <p class="lede">« Linéaire » signifie linéaire <b>dans les coefficients</b>, pas forcément dans X. Un terme X², ou un logarithme, se traite avec les mêmes outils.</p>
+  <div class="lab" id="labTr">
+    <div class="lab-head"><span class="lab-badge">Lab 9</span><h4>Incidents végétation selon la rafale de vent : quel modèle ?</h4><span class="tag-fict">données fictives pédagogiques · n = 14</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><div class="seg" id="trModel"><button data-v="1" class="on">Linéaire</button><button data-v="2">Quadratique</button><button data-v="3">Cubique</button><button data-v="log">Log(Y)</button></div><button class="tbtn" data-csv="transfo" style="margin-left:auto"><i data-ic="download"></i>CSV</button></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-wrap"><canvas class="chart" id="cvTr"></canvas></div></div>
+        <div><div class="chart-title">Résidus vs ajustés</div><div class="chart-wrap"><canvas class="chart md" id="cvTrRes"></canvas></div>
+          <div class="grid3" style="gap:8px;margin-top:10px" id="trStats"></div></div>
+      </div>
+      <div id="trMsg"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>Quand transformer ?</h4><ul class="clean" style="font-size:15px;margin:0"><li>Courbure visible dans les résidus : ajouter X² (Minitab : <i>Droite d'ajustement</i>, type quadratique).</li><li>Croissance exponentielle ou variance qui augmente avec Y : log(Y).</li><li>Rendements décroissants : log(X) ou √X.</li></ul></div>
+    <div class="card"><h4>Le piège du surajustement</h4><p style="font-size:15px;margin:0">Un polynôme de degré élevé épouse le bruit : le R² monte toujours, mais le <b>R² prévisionnel</b> (calculé par validation croisée, statistique PRESS) baisse. Le modèle prédit mal de nouvelles données.</p></div>
+  </div>
+  <div class="callout"><div class="ci">i</div><p><b>Et si Y est binaire ?</b> (défaut / pas de défaut, élagué / non élagué). La régression linéaire ne convient plus : on utilise la <b>régression logistique binaire</b>, qui modélise la probabilité P(Y = 1) avec une courbe en S. Dans Minitab : Stat &gt; Régression &gt; Régression logistique binaire. Elle fait l'objet d'un module dédié.</p></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chap" id="s9" data-title="Cas pratique Enedis">
+  <div class="chap-head"><div class="chap-num">9</div><div><div class="kicker">Mise en situation</div><h2>Cas pratique : végétation et temps de coupure</h2></div></div>
+  <p class="lede">Un projet DMAIC sur des départs HTA ruraux : le réseau aérien en zone boisée non élaguée explique-t-il le temps de coupure subi par les clients ? <span class="tag-fict">données fictives pédagogiques</span></p>
+  <div class="stepper" id="casSteps">
+    <button data-v="d" class="on"><b>D</b><span>Définir</span></button><button data-v="m"><b>M</b><span>Mesurer</span></button><button data-v="a"><b>A</b><span>Analyser</span></button><button data-v="i"><b>I</b><span>Innover</span></button><button data-v="c"><b>C</b><span>Contrôler</span></button>
+  </div>
+  <div class="card" style="padding:22px 24px">
+    <div class="step-pane on" data-p="d"><h4>Définir le problème</h4>
+      <p>Sur une zone rurale, le temps de coupure moyen par client dépasse l'objectif sur une partie des 30 départs HTA. Les retours d'exploitation pointent les chutes de branches et les amorçages en période de vent.</p>
+      <ul class="clean"><li><b>Y (CTQ)</b> : temps de coupure annuel par client sur le départ (min/client/an).</li><li><b>X candidat</b> : longueur de réseau aérien en zone boisée non élaguée dans le cycle prévu (km).</li><li><b>Périmètre</b> : 30 départs HTA, coupures longues hors événements exceptionnels.</li><li><b>Enjeux</b> : protection des tiers et des ouvrages, qualité de fourniture, respect des milieux et des espèces protégées.</li></ul></div>
+    <div class="step-pane" data-p="m"><h4>Mesurer</h4>
+      <ul class="clean"><li>Km non élagués : croisement du SIG réseau, de la couche boisements et de l'historique des chantiers d'élagage (ou relevés LiDAR).</li><li>Temps de coupure : extraction des incidents par départ sur 12 mois, rapportée au nombre de clients.</li><li>Vérification du système de mesure : règles de calcul communes, contrôle d'un échantillon de saisies.</li></ul>
+      <div class="callout warn" style="margin-bottom:0"><div class="ci">!</div><p>Données d'observation : d'autres facteurs (exposition au vent, longueur totale du départ, âge des ouvrages) peuvent jouer. Ils seront à intégrer en régression multiple.</p></div></div>
+    <div class="step-pane" data-p="a"><h4>Analyser : la régression</h4>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-wrap"><canvas class="chart md" id="cvCas"></canvas></div><div class="toolbar"><button class="tbtn" data-csv="cas"><i data-ic="download"></i>CSV des 30 départs</button></div></div>
+        <div class="stats-panel" id="casStats"></div>
+      </div>
+      <p id="casTxt" style="margin-top:14px"></p></div>
+    <div class="step-pane" data-p="i"><h4>Innover : simuler un plan d'élagage</h4>
+      <p>Le modèle permet de chiffrer le gain attendu d'un rattrapage d'élagage sur un départ. Choisissez la situation actuelle et le nombre de km traités.</p>
+      <div class="grid2" style="align-items:start">
+        <div>
+          <div class="range"><div class="rl"><span>Km non élagués aujourd'hui</span><output id="casX0o"></output></div><input type="range" id="casX0" min="2" max="24" step="0.5" value="18"></div>
+          <div class="range"><div class="rl"><span>Km élagués par le plan</span><output id="casDo"></output></div><input type="range" id="casD" min="0" max="18" step="0.5" value="10"></div>
+          <p class="hint">Les interventions sont planifiées hors période de nidification et adaptées aux espèces protégées présentes.</p>
+        </div>
+        <div class="stats-panel" id="casSim"></div>
+      </div></div>
+    <div class="step-pane" data-p="c"><h4>Contrôler</h4>
+      <ul class="clean"><li>Suivi mensuel des km non élagués et du temps de coupure par départ sur carte de contrôle (I-EM).</li><li>Comparer le réalisé à l'intervalle de prédiction du modèle : un départ hors intervalle signale une autre cause à investiguer.</li><li>Réestimer le modèle chaque année : la pente peut évoluer (méthodes d'élagage, climat).</li><li>Plan de surveillance : responsable, fréquence, seuils de réaction, et indicateurs environnementaux associés.</li></ul></div>
+  </div>
+  <div data-tool="cas"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chap" id="s10" data-title="Pièges, check-list et quiz">
+  <div class="chap-head"><div class="chap-num">10</div><div><div class="kicker">S'entraîner</div><h2>Pièges, check-list et quiz</h2></div></div>
+  <h3 style="margin-top:6px">Les pièges classiques</h3>
+  <div class="grid2" id="pitfalls"></div>
+  <h3>Check-list Black Belt avant de conclure</h3>
+  <div id="checklist"></div>
+  <div class="bar" style="height:10px"><i id="checkBar"></i></div><p class="hint" id="checkTxt" style="margin-top:8px"></p>
+  <h3>Quiz : 10 questions</h3>
+  <div class="quiz-wrap"><div id="quiz"></div>
+  <div class="score"><div><div style="font-size:12px;color:var(--muted);font-weight:600">Score</div><div class="big" id="score">0 / 10</div></div><div class="bar"><i id="scoreBar"></i></div><button class="tbtn" id="quizReset">Recommencer</button></div></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chap" id="s11" data-title="Fiche mémo">
+  <div class="chap-head"><div class="chap-num">11</div><div><div class="kicker">À garder sous la main</div><h2>Fiche mémo des formules, Minitab et Excel</h2></div></div>
+  <div class="memo" id="memo"></div>
+  <h3>Correspondance Minitab et Excel</h3>
+  <div class="tbl-wrap"><table class="t left" id="corresp"></table></div>
+  <div class="toolbar"><button class="tbtn primary" onclick="window.print()"><i data-ic="print"></i>Imprimer le cours</button></div>
+</section>
+
+<div class="next-prev" id="nextPrev"></div>
+<div class="footer"><span>Parcours Black Belt Lean Six Sigma · Toutes les données sont fictives et pédagogiques.</span><span>Libellés Minitab en version française ; ils peuvent varier légèrement selon la version.</span></div>
+</div></main></div>
+<div id="tip"></div><div id="toast"></div>
+<script>const COURSES=[{"slug": "ic", "file": "ic-moyenne-puissance.html", "n": "1", "title": "IC de la moyenne et puissance", "sub": "Estimer µ à 95 % et dimensionner un essai", "color": "#1423DC"}, {"slug": "tests", "file": "tests-hypothese.html", "n": "2", "title": "Tests d'hypothèse", "sub": "Choisir, réaliser et interpréter un test", "color": "#4b2bd8"}, {"slug": "anova", "file": "anova-un-facteur.html", "n": "3", "title": "ANOVA à un facteur", "sub": "Comparer plus de deux moyennes", "color": "#0e7c86"}, {"slug": "regression", "file": "regression-lineaire.html", "n": "4", "title": "Régression linéaire simple", "sub": "Modéliser Y = f(X)", "color": "#232873"}, {"slug": "rm", "file": "regression-multiple.html", "n": "5", "title": "Régression linéaire multiple", "sub": "Plusieurs X, un modèle robuste", "color": "#5f8f14"}];const PAGE_SLUG="regression";</script>
+<script src="assets/core.js"></script>
+<script src="assets/data-regression.js"></script>
+<script>readColors();</script>
+<script src="assets/page-regression.js"></script>
+</body>
+</html>

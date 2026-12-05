@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IC de la moyenne et puissance · Parcours Black Belt Lean Six Sigma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231423DC'/%3E%3Cpath d='M4 19 20 5' stroke='%2396CD32' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<script>try{if(localStorage.getItem('bb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body class="course">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Ouvrir le sommaire"><i data-ic="menu"></i></button>
+  <a class="brand" href="index.html"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="17" r="2" fill="#fff"/><circle cx="10" cy="12.5" r="2" fill="#fff" opacity=".85"/><circle cx="15" cy="11" r="2" fill="#fff" opacity=".85"/><circle cx="19" cy="6" r="2" fill="#fff"/><path d="M3 19.5 21 4.5" stroke="#96CD32" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div>IC de la moyenne et puissance<small>Parcours Black Belt Lean Six Sigma</small></div></a>
+  <a class="nav-menu" href="index.html" title="Retour au menu des cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Menu des cours</span></a>
+  <div class="spacer"></div>
+  <div class="course-switch" id="courseSwitch"><button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="t">Cours 1 / 5</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="course-pop"></div></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Basculer le thème"><i data-ic="moon"></i><span id="themeLbl">Sombre</span></button>
+  <div class="progress-top" id="progTop"></div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <h6>Sommaire</h6>
+  <ul class="toc" id="toc"></ul>
+  <div class="side-card">
+    <div class="ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line-2)" stroke-width="5"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .2s"/></svg>
+    <div><b id="readPct">0 %</b><br>du cours parcouru</div></div>
+  </div>
+  <div class="side-card" style="font-size:13px;color:var(--muted)"><b style="color:var(--text)">Astuce</b><br>Tous les graphiques sont manipulables. Survolez les points pour lire les valeurs, et téléchargez chaque jeu de données en CSV pour refaire l'exercice dans Excel ou Minitab.</div>
+  <a class="side-card" href="index.html" style="display:block;font-size:13px;font-weight:700;color:var(--blue)">← Menu des cours</a>
+</aside>
+<main><div class="content">
+<section class="hero" id="top">
+  <svg class="deco" viewBox="0 0 500 400" preserveAspectRatio="xMaxYMid slice" id="heroSvg"></svg>
+  <span class="eyebrow"><i></i>Module Black Belt · Phases Mesurer et Analyser</span>
+  <h1>Estimer <span>µ à 95 %</span> et maîtriser la puissance</h1>
+  <p class="lead">Distribution d'échantillonnage, intervalles de confiance z et t, taille d'échantillon, risques α et β, courbe de puissance : tout ce qu'il faut pour estimer juste et dimensionner un essai.</p>
+  <div class="cta"><a class="btn btn-white" href="#s1">Commencer le cours <i data-ic="arrow"></i></a><a class="btn btn-ghost-w" href="#memoSec">Fiche mémo</a><a class="btn btn-ghost-w" href="index.html">Menu des cours</a></div>
+  <div class="stats"><div><b>11</b>chapitres</div><div><b>8</b>labs interactifs</div><div><b>5</b>modules Minitab · Excel</div><div><b>10</b>questions de quiz</div></div>
+</section>
+<!-- ============ 1 ============ -->
+<section class="chap" id="s1" data-title="Pourquoi un intervalle ?">
+  <div class="chap-head"><div class="chap-num">1</div><div><div class="kicker">Les fondamentaux</div><h2>Pourquoi estimer µ par un intervalle ?</h2></div></div>
+  <p class="lede">On ne connaît jamais la vraie moyenne µ d'un processus : on n'en voit qu'un échantillon. La moyenne observée <span class="ov">x</span> est une estimation ponctuelle, toujours fausse d'un peu. L'intervalle de confiance dit <b>de combien</b>.</p>
+  <div class="dmaic"><div><b>D</b>Définir</div><div class="on"><b>M</b>Mesurer</div><div class="on"><b>A</b>Analyser</div><div class="half"><b>I</b>Innover</div><div class="half"><b>C</b>Contrôler</div></div>
+  <div class="grid3">
+    <div class="card hov"><div class="ic"><i data-ic="target"></i></div><h4>Population et paramètre</h4><p style="margin:0;font-size:15px;color:var(--muted)">Toutes les interventions passées et futures du processus. Sa moyenne <b>µ</b> et son écart type <b>σ</b> sont inconnus.</p></div>
+    <div class="card hov"><div class="ic"><i data-ic="eye"></i></div><h4>Échantillon et statistique</h4><p style="margin:0;font-size:15px;color:var(--muted)">Les n mesures réellement relevées. On calcule <span class="ov">x</span> et s, qui changent d'un échantillon à l'autre.</p></div>
+    <div class="card hov"><div class="ic"><i data-ic="spark"></i></div><h4>Inférence</h4><p style="margin:0;font-size:15px;color:var(--muted)">Passer de l'échantillon à la population en chiffrant l'incertitude : intervalle de confiance, test, puissance.</p></div>
+  </div>
+  <div class="formula"><span class="lbl">Forme générale d'un intervalle de confiance</span>estimation ± (valeur critique) × (erreur type) &nbsp; soit &nbsp; <span class="ov">x</span> ± t<sub>1−α/2 ; n−1</sub> · <span class="frac"><span>s</span><span>√n</span></span></div>
+  <h3>Où l'utilise-t-on dans un projet DMAIC ?</h3>
+  <div class="grid2">
+    <div class="card"><span class="badge blue">Mesurer</span><p style="margin:10px 0 0;font-size:15px">Établir la performance de référence : « le temps de rétablissement moyen est de 94 min, IC à 95 % : 86 à 102 min ». Sans IC, on ne sait pas si un écart à l'objectif est réel.</p></div>
+    <div class="card"><span class="badge blue">Analyser et Innover</span><p style="margin:10px 0 0;font-size:15px">Dimensionner une collecte ou un pilote : combien de mesures pour une précision donnée, ou pour avoir de bonnes chances de détecter une amélioration (puissance) ?</p></div>
+  </div>
+  <div class="callout"><div class="ci">i</div><p>Un IC à 95 % <b>ne veut pas dire</b> « µ a 95 % de chances d'être dans cet intervalle-ci ». µ est fixe ; c'est l'intervalle qui varie d'un échantillon à l'autre. La méthode capture µ dans 95 % des cas. Le lab du chapitre 3 le montre en direct.</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chap" id="s2" data-title="Distribution d'échantillonnage">
+  <div class="chap-head"><div class="chap-num">2</div><div><div class="kicker">Le moteur de l'inférence</div><h2>Distribution d'échantillonnage et théorème central limite</h2></div></div>
+  <p class="lede">Si l'on répétait l'échantillonnage à l'infini, les moyennes <span class="ov">x</span> formeraient une distribution centrée sur µ, d'écart type <b>σ/√n</b> (l'erreur type), et de plus en plus normale quand n grandit, même si la population ne l'est pas.</p>
+  <div class="grid2">
+    <div class="formula" style="margin:0"><span class="lbl">Erreur type de la moyenne</span>σ<sub><span class="ov">x</span></sub> = <span class="frac"><span>σ</span><span>√n</span></span> &nbsp; estimée par &nbsp; <span class="frac"><span>s</span><span>√n</span></span></div>
+    <div class="formula" style="margin:0"><span class="lbl">Théorème central limite</span><span class="ov">x</span> ≈ N(µ, σ²/n) &nbsp; pour n assez grand</div>
+  </div>
+  <div class="lab" id="labTcl">
+    <div class="lab-head"><span class="lab-badge">Lab 1</span><h4>Tirez 1 000 échantillons et regardez la distribution des moyennes</h4><span class="tag-fict">simulation · données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span class="pill-label">Population</span><div class="seg" id="tclPop"><button data-v="norm" class="on">Normale</button><button data-v="exp">Asymétrique</button><button data-v="unif">Uniforme</button><button data-v="bi">Bimodale</button></div></div>
+      <div class="lab-grid">
+        <div><div class="chart-title">Population (µ = 100, σ = 15)</div><div class="chart-wrap"><canvas class="chart sm" id="cvPop"></canvas></div>
+          <div class="chart-title" style="margin-top:12px">Distribution des moyennes <span class="ov">x</span> (histogramme) et loi normale N(µ, σ/√n)</div><div class="chart-wrap"><canvas class="chart md" id="cvTcl"></canvas></div>
+          <div class="toolbar"><button class="tbtn primary" id="tclGo"><i data-ic="refresh"></i>Tirer 1 000 échantillons</button></div></div>
+        <div>
+          <div class="range"><div class="rl"><span>Taille de chaque échantillon n</span><output id="tclNOut"></output></div><input type="range" id="tclN" min="1" max="50" step="1" value="5"></div>
+          <div class="stats-panel" id="tclStats"></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:12px">Avec la population asymétrique et n = 1, l'histogramme reproduit la population. Dès n ≈ 15 à 30, la distribution des moyennes devient presque normale : c'est le théorème central limite.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chap" id="s3" data-title="Interpréter un IC à 95 %">
+  <div class="chap-head"><div class="chap-num">3</div><div><div class="kicker">Le sens du 95 %</div><h2>Interpréter un intervalle de confiance à 95 %</h2></div></div>
+  <p class="lede">Chaque échantillon donne son propre intervalle. Si la méthode est correcte, environ 95 % de ces intervalles contiennent la vraie valeur µ, et 5 % la manquent, sans que l'on sache lesquels.</p>
+  <div class="lab" id="labCov">
+    <div class="lab-head"><span class="lab-badge">Lab 2</span><h4>Simulateur de couverture : combien d'intervalles attrapent µ ?</h4><span class="tag-fict">simulation · µ = 100, σ = 15</span></div>
+    <div class="lab-body"><div class="lab-grid">
+      <div><div class="chart-wrap"><canvas class="chart" id="cvCov" style="height:360px"></canvas></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Intervalle qui contient µ</span><span><i style="background:var(--red)"></i>Intervalle qui manque µ</span><span><i style="background:var(--green)"></i>Vraie moyenne µ = 100</span></div>
+        <div class="toolbar"><button class="tbtn primary" id="cov1"><i data-ic="spark"></i>+1 échantillon</button><button class="tbtn" id="cov20">+20</button><button class="tbtn" id="cov100">+100</button><button class="tbtn" id="covReset"><i data-ic="refresh"></i>Remettre à zéro</button></div></div>
+      <div>
+        <div class="toolbar" style="margin:0 0 10px"><span class="pill-label">Confiance</span><div class="seg" id="covConf"><button data-v="0.9">90 %</button><button data-v="0.95" class="on">95 %</button><button data-v="0.99">99 %</button></div></div>
+        <div class="range"><div class="rl"><span>Taille d'échantillon n</span><output id="covNOut"></output></div><input type="range" id="covN" min="3" max="60" step="1" value="10"></div>
+        <div class="stats-panel" id="covStats"></div>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:12px">Ajoutez des centaines d'échantillons : le taux de couverture converge vers le niveau de confiance choisi. Augmenter n rétrécit les intervalles mais ne change pas ce taux.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="callout ok" style="margin:0"><div class="ci">✓</div><p><b>Bonne formulation</b> : « Nous sommes confiants à 95 % que le temps moyen de rétablissement est compris entre 86 et 102 min. » La confiance porte sur la méthode.</p></div>
+    <div class="callout warn" style="margin:0"><div class="ci">!</div><p><b>Contresens fréquent</b> : « 95 % des interventions durent entre 86 et 102 min. » Faux : l'IC concerne la <b>moyenne</b>, pas les valeurs individuelles (voir l'intervalle de tolérance ou de prédiction).</p></div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chap" id="s4" data-title="σ connu (z) ou inconnu (t)">
+  <div class="chap-head"><div class="chap-num">4</div><div><div class="kicker">Choisir la bonne loi</div><h2>σ connu (z) ou σ inconnu (t de Student)</h2></div></div>
+  <p class="lede">Quand σ est estimé par s, l'incertitude supplémentaire élargit l'intervalle : on remplace la valeur critique z = 1,96 par celle de la loi t à n − 1 degrés de liberté. En pratique, σ est presque toujours inconnu.</p>
+  <div class="grid2">
+    <div class="formula" style="margin:0"><span class="lbl">σ connu (historique stable, processus maîtrisé)</span><span class="ov">x</span> ± z<sub>1−α/2</sub> · <span class="frac"><span>σ</span><span>√n</span></span> &nbsp; (z<sub>0,975</sub> = 1,96)</div>
+    <div class="formula" style="margin:0"><span class="lbl">σ inconnu (cas courant)</span><span class="ov">x</span> ± t<sub>1−α/2 ; n−1</sub> · <span class="frac"><span>s</span><span>√n</span></span></div>
+  </div>
+  <div class="lab" id="labT">
+    <div class="lab-head"><span class="lab-badge">Lab 3</span><h4>La loi t s'approche de la loi normale quand les ddl augmentent</h4></div>
+    <div class="lab-body"><div class="lab-grid">
+      <div><div class="chart-wrap"><canvas class="chart md" id="cvT"></canvas></div><div class="legend"><span><i style="background:var(--muted)"></i>Loi normale N(0, 1)</span><span><i style="background:var(--blue)"></i>Loi t de Student</span><span><i style="background:var(--red)"></i>Zones de 2,5 % (queues)</span></div></div>
+      <div><div class="range"><div class="rl"><span>Degrés de liberté (n − 1)</span><output id="tDfOut"></output></div><input type="range" id="tDf" min="1" max="60" step="1" value="4"></div>
+        <div class="stats-panel" id="tStats"></div></div>
+    </div></div>
+  </div>
+  <div class="lab" id="labIc">
+    <div class="lab-head"><span class="lab-badge">Lab 4</span><h4>Calculez l'IC sur vos données (z ou t)</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 10px"><span class="pill-label">Jeu de données</span><div class="seg" id="icSet"><button data-v="delai" class="on">Temps de rétablissement (n = 25)</button><button data-v="linky">Pose de compteurs (n = 16)</button></div></div>
+      <textarea class="data-edit" id="icData" spellcheck="false"></textarea>
+      <div class="fields">
+        <label class="field">Niveau de confiance (%)<input class="inp" id="icConf" type="number" value="95" min="50" max="99.9" step="0.5"></label>
+        <label class="field">Méthode<select class="inp" id="icMeth"><option value="t">σ inconnu : loi t</option><option value="z">σ connu : loi z</option></select></label>
+        <label class="field">σ connu (si loi z)<input class="inp" id="icSig" type="number" value="6" min="0.01" step="0.5"></label>
+      </div>
+      <div class="chart-wrap"><canvas class="chart sm" id="cvIc"></canvas></div>
+      <div class="res-grid" id="icRes"></div>
+      <p class="hint">Modifiez librement les valeurs (séparées par des espaces, des retours à la ligne ou des points-virgules ; virgule décimale acceptée).</p>
+    </div>
+  </div>
+  <div data-tool="ic1"></div>
+  <div data-tool="z1"></div>
+  <div class="callout warn"><div class="ci">!</div><p><b>Conditions de validité</b> : observations indépendantes, échantillon représentatif, et données à peu près normales <b>ou</b> n assez grand (n ≥ 30 en général, davantage si la distribution est très asymétrique). Vérifiez toujours avec un histogramme et un test de normalité (Anderson-Darling).</p></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chap" id="s5" data-title="Largeur de l'intervalle">
+  <div class="chap-head"><div class="chap-num">5</div><div><div class="kicker">Les trois leviers</div><h2>Ce qui fait varier la largeur de l'intervalle</h2></div></div>
+  <p class="lede">La marge d'erreur E = t · s/√n dépend de trois choses : la dispersion du processus (σ), le niveau de confiance exigé et la taille de l'échantillon. Seul n est vraiment entre vos mains.</p>
+  <div class="lab" id="labW">
+    <div class="lab-head"><span class="lab-badge">Lab 5</span><h4>Jouez sur n, la confiance et σ</h4></div>
+    <div class="lab-body"><div class="lab-grid">
+      <div><div class="chart-title">Marge d'erreur E en fonction de n (le point : votre réglage)</div><div class="chart-wrap"><canvas class="chart md" id="cvW"></canvas></div>
+        <div class="chart-title" style="margin-top:12px">Votre intervalle autour de <span class="ov">x</span> = 100</div><div class="chart-wrap"><canvas class="chart" id="cvW2" style="height:110px"></canvas></div></div>
+      <div>
+        <div class="range"><div class="rl"><span>Taille d'échantillon n</span><output id="wNOut"></output></div><input type="range" id="wN" min="2" max="200" step="1" value="25"></div>
+        <div class="range"><div class="rl"><span>Niveau de confiance</span><output id="wCOut"></output></div><input type="range" id="wC" min="80" max="99.9" step="0.1" value="95"></div>
+        <div class="range"><div class="rl"><span>Écart type s</span><output id="wSOut"></output></div><input type="range" id="wS" min="2" max="40" step="0.5" value="19"></div>
+        <div class="stats-panel" id="wStats"></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="grid3">
+    <div class="card"><h4>n × 4 → E ÷ 2</h4><p style="margin:0;font-size:15px;color:var(--muted)">La marge varie comme 1/√n : pour diviser la précision par deux, il faut quatre fois plus de mesures. Les gains deviennent coûteux.</p></div>
+    <div class="card"><h4>99 % coûte cher</h4><p style="margin:0;font-size:15px;color:var(--muted)">Passer de 95 % à 99 % élargit l'intervalle d'environ 30 % (2,58 au lieu de 1,96 pour un grand n).</p></div>
+    <div class="card"><h4>Réduire σ</h4><p style="margin:0;font-size:15px;color:var(--muted)">Un système de mesure plus précis (R&amp;R) ou une stratification pertinente réduisent s, donc E, sans mesure supplémentaire.</p></div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chap" id="s6" data-title="Taille d'échantillon pour une marge">
+  <div class="chap-head"><div class="chap-num">6</div><div><div class="kicker">Planifier la collecte</div><h2>Combien de mesures pour une marge d'erreur donnée ?</h2></div></div>
+  <p class="lede">Avant de collecter, on fixe la précision voulue E (par exemple ± 5 min) et l'on estime σ à partir d'un historique ou d'un pré-échantillon. On en déduit n.</p>
+  <div class="formula"><span class="lbl">Taille d'échantillon (approximation normale, à arrondir à l'entier supérieur)</span>n = <span class="frac"><span>(z<sub>1−α/2</sub> · σ)²</span><span>E²</span></span> &nbsp; puis vérification avec t : &nbsp; t<sub>1−α/2 ; n−1</sub> · σ/√n ≤ E</div>
+  <div class="lab" id="labN">
+    <div class="lab-head"><span class="lab-badge">Lab 6</span><h4>Calculateur de taille d'échantillon pour estimer µ</h4></div>
+    <div class="lab-body"><div class="lab-grid">
+      <div><div class="chart-wrap"><canvas class="chart md" id="cvN"></canvas></div><div class="legend"><span><i style="background:var(--blue)"></i>Marge E obtenue (loi t)</span><span><i style="background:var(--orange)"></i>Marge visée</span></div></div>
+      <div>
+        <div class="range"><div class="rl"><span>Marge d'erreur visée E (min)</span><output id="nEOut"></output></div><input type="range" id="nE" min="1" max="20" step="0.5" value="5"></div>
+        <div class="range"><div class="rl"><span>σ estimé (min)</span><output id="nSOut"></output></div><input type="range" id="nS" min="2" max="40" step="0.5" value="19"></div>
+        <div class="range"><div class="rl"><span>Niveau de confiance</span><output id="nCOut"></output></div><input type="range" id="nC" min="80" max="99" step="1" value="95"></div>
+        <div class="stats-panel" id="nStats"></div>
+      </div>
+    </div></div>
+  </div>
+  <div data-tool="nsize"></div>
+  <div class="callout"><div class="ci">i</div><p>Si σ est mal connu, prenez une valeur prudente (la borne haute d'un historique) ou faites un pré-échantillon de 10 à 15 mesures, puis complétez. Un n calculé avec un σ sous-estimé donnera un intervalle plus large que prévu.</p></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chap" id="s7" data-title="Risques α, β et puissance">
+  <div class="chap-head"><div class="chap-num">7</div><div><div class="kicker">Décider sous incertitude</div><h2>Risques α et β : la notion de puissance</h2></div></div>
+  <p class="lede">Un test compare une hypothèse nulle H₀ (« pas de différence ») à une alternative H₁. Deux erreurs sont possibles. La <b>puissance</b> 1 − β est la probabilité de détecter une différence qui existe vraiment.</p>
+  <div class="tbl-wrap"><table class="t heat">
+    <thead><tr><th>Décision \ Réalité</th><th>H₀ vraie (pas d'effet)</th><th>H₁ vraie (effet réel Δ)</th></tr></thead>
+    <tbody><tr><td style="text-align:left!important">On ne rejette pas H₀</td><td style="color:var(--green-d)">Bonne décision<br><small>1 − α</small></td><td style="color:var(--orange)">Erreur de 2ᵉ espèce<br><small>risque β (effet raté)</small></td></tr>
+    <tr><td style="text-align:left!important">On rejette H₀</td><td style="color:var(--red)">Erreur de 1ʳᵉ espèce<br><small>risque α (fausse alerte)</small></td><td style="color:var(--green-d)">Bonne décision<br><small>puissance 1 − β</small></td></tr></tbody></table></div>
+  <div class="lab" id="labPow">
+    <div class="lab-head"><span class="lab-badge">Lab 7</span><h4>Distributions sous H₀ et H₁ : visualisez α, β et la puissance</h4></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span class="pill-label">Alternative</span><div class="seg" id="powAlt"><button data-v="ne" class="on">Bilatérale (µ ≠ µ₀)</button><button data-v="gt">Unilatérale (µ &gt; µ₀)</button></div></div>
+      <div class="lab-grid">
+        <div><div class="chart-wrap"><canvas class="chart" id="cvPow" style="height:330px"></canvas></div>
+          <div class="legend"><span><i style="background:var(--muted)"></i>Distribution de <span class="ov">x</span> sous H₀</span><span><i style="background:var(--blue)"></i>sous H₁</span><span><i style="background:var(--red)"></i>α</span><span><i style="background:var(--orange)"></i>β</span><span><i style="background:var(--green)"></i>Puissance 1 − β</span></div></div>
+        <div>
+          <div class="range"><div class="rl"><span>Écart réel à détecter Δ</span><output id="pDOut"></output></div><input type="range" id="pD" min="0" max="25" step="0.5" value="10"></div>
+          <div class="range"><div class="rl"><span>Écart type σ</span><output id="pSOut"></output></div><input type="range" id="pS" min="3" max="40" step="0.5" value="19"></div>
+          <div class="range"><div class="rl"><span>Taille d'échantillon n</span><output id="pNOut"></output></div><input type="range" id="pN" min="2" max="120" step="1" value="25"></div>
+          <div class="range"><div class="rl"><span>Risque α</span><output id="pAOut"></output></div><input type="range" id="pA" min="0.01" max="0.2" step="0.01" value="0.05"></div>
+          <div class="stats-panel" id="powStats"></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:12px">Les courbes représentent la loi de <span class="ov">x</span> (approximation normale, écart type σ/√n). La puissance affichée en premier est calculée exactement avec la loi t non centrale, comme dans Minitab.</p>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>Ce qui augmente la puissance</h4><ul class="clean" style="font-size:15px;margin:0"><li>Un effet Δ plus grand (ce n'est pas un réglage : c'est la réalité).</li><li>Un σ plus petit : meilleure mesure, stratification.</li><li>Un n plus grand.</li><li>Un α plus grand (au prix de plus de fausses alertes).</li><li>Un test unilatéral, si le sens est connu à l'avance.</li></ul></div>
+    <div class="card"><h4>Les repères Black Belt</h4><ul class="clean" style="font-size:15px;margin:0"><li>α = 5 % et puissance ≥ 80 % (souvent 90 % pour un pilote coûteux).</li><li>Δ = plus petit écart qui a un <b>intérêt métier</b>, pas l'écart espéré.</li><li>Un test non significatif avec une faible puissance ne prouve rien : « absence de preuve n'est pas preuve d'absence ».</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chap" id="s8" data-title="Courbe de puissance">
+  <div class="chap-head"><div class="chap-num">8</div><div><div class="kicker">Dimensionner un essai</div><h2>Courbe de puissance et effectif d'un essai</h2></div></div>
+  <p class="lede">La courbe de puissance donne, pour chaque écart réel Δ, la probabilité de le détecter. On l'utilise avant un pilote pour choisir n, et après un test non significatif pour savoir ce qu'on pouvait raisonnablement voir.</p>
+  <div class="formula"><span class="lbl">Approximation utile (test bilatéral, 1 échantillon)</span>n ≈ <span class="frac"><span>(z<sub>1−α/2</sub> + z<sub>1−β</sub>)² · σ²</span><span>Δ²</span></span> &nbsp; ; &nbsp; 2 échantillons : n par groupe ≈ 2 × cette valeur</div>
+  <div class="lab" id="labCurve">
+    <div class="lab-head"><span class="lab-badge">Lab 8</span><h4>Courbes de puissance et effectif nécessaire</h4></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span class="pill-label">Test</span><div class="seg" id="cvType"><button data-v="1" class="on">t à 1 échantillon</button><button data-v="2">t à 2 échantillons</button></div></div>
+      <div class="lab-grid">
+        <div><div class="chart-wrap"><canvas class="chart" id="cvCurve" style="height:330px"></canvas></div><div class="legend" id="curveLeg"></div></div>
+        <div>
+          <div class="range"><div class="rl"><span>Écart type σ</span><output id="cSOut"></output></div><input type="range" id="cS" min="3" max="40" step="0.5" value="19"></div>
+          <div class="range"><div class="rl"><span>Taille n (par groupe)</span><output id="cNOut"></output></div><input type="range" id="cN" min="3" max="150" step="1" value="25"></div>
+          <div class="range"><div class="rl"><span>Écart à détecter Δ</span><output id="cDOut"></output></div><input type="range" id="cD" min="1" max="30" step="0.5" value="10"></div>
+          <div class="range"><div class="rl"><span>Puissance visée</span><output id="cPOut"></output></div><input type="range" id="cP" min="0.5" max="0.99" step="0.01" value="0.9"></div>
+          <div class="stats-panel" id="curveStats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-tool="power"></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chap" id="s9" data-title="Cas pratique Enedis">
+  <div class="chap-head"><div class="chap-num">9</div><div><div class="kicker">Mise en situation</div><h2>Cas pratique : le temps de rétablissement après incident</h2></div></div>
+  <p class="lede">Une agence d'intervention veut vérifier son temps moyen de rétablissement des clients après un incident HTA (objectif : 90 min), puis tester une nouvelle organisation des astreintes. <span class="tag-fict">données fictives pédagogiques</span></p>
+  <div class="stepper" id="casSteps">
+    <button data-v="d" class="on"><b>D</b><span>Définir</span></button><button data-v="m"><b>M</b><span>Mesurer</span></button><button data-v="a"><b>A</b><span>Analyser</span></button><button data-v="i"><b>I</b><span>Innover</span></button><button data-v="c"><b>C</b><span>Contrôler</span></button>
+  </div>
+  <div class="card" style="padding:22px 24px">
+    <div class="step-pane on" data-p="d"><h4>Définir</h4>
+      <ul class="clean"><li><b>Y (CTQ)</b> : temps entre la détection de l'incident et le rétablissement du dernier client (min).</li><li><b>Objectif</b> : moyenne ≤ 90 min.</li><li><b>Question</b> : le processus actuel respecte-t-il l'objectif, et avec quelle certitude ?</li><li><b>Périmètre</b> : incidents HTA hors événements climatiques exceptionnels, 25 interventions récentes.</li></ul></div>
+    <div class="step-pane" data-p="m"><h4>Mesurer : la performance de référence</h4>
+      <div class="grid2" style="align-items:start"><div><div class="chart-wrap"><canvas class="chart md" id="cvCas"></canvas></div><div class="toolbar"><button class="tbtn" data-csv="delai"><i data-ic="download"></i>CSV des 25 interventions</button></div></div><div class="stats-panel" id="casM"></div></div>
+      <p id="casMTxt" style="margin-top:12px"></p></div>
+    <div class="step-pane" data-p="a"><h4>Analyser : l'étude était-elle assez puissante ?</h4>
+      <p>L'IC contient 90 : on ne peut pas affirmer que la moyenne dépasse l'objectif. Mais avec n = 25 et s ≈ 19 min, quelle était la chance de détecter un dépassement réel de 10 min ?</p>
+      <div class="stats-panel" id="casA" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+      <p id="casATxt" style="margin-top:12px"></p></div>
+    <div class="step-pane" data-p="i"><h4>Innover : dimensionner le pilote de la nouvelle organisation</h4>
+      <p>Le pilote compare l'organisation actuelle (A) et la nouvelle (B) sur deux groupes d'incidents. Combien d'incidents par groupe pour détecter une baisse donnée ?</p>
+      <div class="grid2" style="align-items:start"><div>
+        <div class="range"><div class="rl"><span>Baisse à détecter Δ (min)</span><output id="casDOut"></output></div><input type="range" id="casD" min="5" max="30" step="1" value="15"></div>
+        <div class="range"><div class="rl"><span>Puissance visée</span><output id="casPOut"></output></div><input type="range" id="casP" min="0.7" max="0.95" step="0.05" value="0.9"></div>
+        <p class="hint">Hypothèse : σ = 19 min dans les deux groupes, test t bilatéral à 2 échantillons, α = 5 %.</p></div>
+        <div class="stats-panel" id="casI"></div></div></div>
+    <div class="step-pane" data-p="c"><h4>Contrôler</h4>
+      <ul class="clean"><li>Suivre le temps de rétablissement sur une carte de contrôle (I-EM) après déploiement.</li><li>Recalculer l'IC de la moyenne chaque trimestre : il doit se situer entièrement sous 90 min pour affirmer l'atteinte de l'objectif.</li><li>Documenter σ observé : il servira à dimensionner les prochaines études.</li></ul></div>
+  </div>
+  <div data-tool="cas"></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chap" id="s10" data-title="Pièges, check-list et quiz">
+  <div class="chap-head"><div class="chap-num">10</div><div><div class="kicker">S'entraîner</div><h2>Pièges, check-list et quiz</h2></div></div>
+  <h3 style="margin-top:6px">Les pièges classiques</h3>
+  <div class="grid2" id="pitfalls"></div>
+  <h3>Check-list Black Belt avant de conclure</h3>
+  <div id="checklist"></div>
+  <div class="bar" style="height:10px"><i id="checkBar"></i></div><p class="hint" id="checkTxt" style="margin-top:8px"></p>
+  <h3>Quiz : 10 questions</h3>
+  <div class="quiz-wrap"><div id="quiz"></div>
+  <div class="score"><div><div style="font-size:12px;color:var(--muted);font-weight:600">Score</div><div class="big" id="score">0 / 10</div></div><div class="bar"><i id="scoreBar"></i></div><button class="tbtn" id="quizReset">Recommencer</button></div></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chap" id="s11" data-title="Fiche mémo">
+  <div class="chap-head"><div class="chap-num">11</div><div><div class="kicker">À garder sous la main</div><h2>Fiche mémo des formules, Minitab et Excel</h2></div></div>
+  <div class="memo" id="memo"></div>
+  <h3>Correspondance Minitab et Excel</h3>
+  <div class="tbl-wrap"><table class="t left" id="corresp"></table></div>
+  <div class="toolbar"><button class="tbtn primary" onclick="window.print()"><i data-ic="print"></i>Imprimer le cours</button></div>
+</section>
+
+<div class="next-prev" id="nextPrev"></div>
+<div class="footer"><span>Parcours Black Belt Lean Six Sigma · Toutes les données sont fictives et pédagogiques.</span><span>Libellés Minitab en version française ; ils peuvent varier légèrement selon la version.</span></div>
+</div></main></div>
+<div id="tip"></div><div id="toast"></div>
+<script>const COURSES=[{"slug": "ic", "file": "ic-moyenne-puissance.html", "n": "1", "title": "IC de la moyenne et puissance", "sub": "Estimer µ à 95 % et dimensionner un essai", "color": "#1423DC"}, {"slug": "tests", "file": "tests-hypothese.html", "n": "2", "title": "Tests d'hypothèse", "sub": "Choisir, réaliser et interpréter un test", "color": "#4b2bd8"}, {"slug": "anova", "file": "anova-un-facteur.html", "n": "3", "title": "ANOVA à un facteur", "sub": "Comparer plus de deux moyennes", "color": "#0e7c86"}, {"slug": "regression", "file": "regression-lineaire.html", "n": "4", "title": "Régression linéaire simple", "sub": "Modéliser Y = f(X)", "color": "#232873"}, {"slug": "rm", "file": "regression-multiple.html", "n": "5", "title": "Régression linéaire multiple", "sub": "Plusieurs X, un modèle robuste", "color": "#5f8f14"}];const PAGE_SLUG="ic";</script>
+<script src="assets/core.js"></script>
+<script src="assets/data-ic.js"></script>
+<script>readColors();</script>
+<script src="assets/page-ic.js"></script>
+</body>
+</html>

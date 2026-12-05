@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests d'hypothèse · Parcours Black Belt Lean Six Sigma</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231423DC'/%3E%3Cpath d='M4 19 20 5' stroke='%2396CD32' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<script>try{if(localStorage.getItem('bb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body class="course">
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Ouvrir le sommaire"><i data-ic="menu"></i></button>
+  <a class="brand" href="index.html"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="17" r="2" fill="#fff"/><circle cx="10" cy="12.5" r="2" fill="#fff" opacity=".85"/><circle cx="15" cy="11" r="2" fill="#fff" opacity=".85"/><circle cx="19" cy="6" r="2" fill="#fff"/><path d="M3 19.5 21 4.5" stroke="#96CD32" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <div>Tests d'hypothèse<small>Parcours Black Belt Lean Six Sigma</small></div></a>
+  <a class="nav-menu" href="index.html" title="Retour au menu des cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Menu des cours</span></a>
+  <div class="spacer"></div>
+  <div class="course-switch" id="courseSwitch"><button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span class="t">Cours 2 / 5</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="course-pop"></div></div>
+  <button class="icon-btn" id="themeBtn" aria-label="Basculer le thème"><i data-ic="moon"></i><span id="themeLbl">Sombre</span></button>
+  <div class="progress-top" id="progTop"></div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <h6>Sommaire</h6>
+  <ul class="toc" id="toc"></ul>
+  <div class="side-card">
+    <div class="ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line-2)" stroke-width="5"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .2s"/></svg>
+    <div><b id="readPct">0 %</b><br>du cours parcouru</div></div>
+  </div>
+  <div class="side-card" style="font-size:13px;color:var(--muted)"><b style="color:var(--text)">Astuce</b><br>Tous les graphiques sont manipulables. Survolez les points pour lire les valeurs, et téléchargez chaque jeu de données en CSV pour refaire l'exercice dans Excel ou Minitab.</div>
+  <a class="side-card" href="index.html" style="display:block;font-size:13px;font-weight:700;color:var(--blue)">← Menu des cours</a>
+</aside>
+<main><div class="content">
+<section class="hero" id="top">
+  <svg class="deco" viewBox="0 0 500 400" preserveAspectRatio="xMaxYMid slice" id="heroSvg"></svg>
+  <span class="eyebrow"><i></i>Module Black Belt · Phase Analyser</span>
+  <h1>Les <span>tests d'hypothèse</span>, sans zone d'ombre</h1>
+  <p class="lead">H₀ et H₁, risques α et β, valeur de p, démarche en 6 étapes, arbre de choix des tests, tests t, proportions, khi-deux, variances, normalité et alternatives non paramétriques.</p>
+  <div class="cta"><a class="btn btn-white" href="#s1">Commencer le cours <i data-ic="arrow"></i></a><a class="btn btn-ghost-w" href="#memoSec">Fiche mémo</a><a class="btn btn-ghost-w" href="index.html">Menu des cours</a></div>
+  <div class="stats"><div><b>11</b>chapitres</div><div><b>10</b>labs interactifs</div><div><b>8</b>modules Minitab · Excel</div><div><b>10</b>questions de quiz</div></div>
+</section>
+<!-- ============ 1 ============ -->
+<section class="chap" id="s1" data-title="La logique du test">
+  <div class="chap-head"><div class="chap-num">1</div><div><div class="kicker">Les fondamentaux</div><h2>La logique d'un test d'hypothèse</h2></div></div>
+  <p class="lede">Un test d'hypothèse répond à une question simple : l'écart observé entre mes données et une référence est-il trop grand pour être dû au seul hasard de l'échantillonnage ?</p>
+  <div class="dmaic"><div><b>D</b>Définir</div><div class="half"><b>M</b>Mesurer</div><div class="on"><b>A</b>Analyser</div><div class="on"><b>I</b>Innover</div><div class="half"><b>C</b>Contrôler</div></div>
+  <div class="grid2">
+    <div class="card"><span class="badge blue">H₀ : hypothèse nulle</span><p style="margin:10px 0 0;font-size:15px">« Il n'y a pas d'effet » : µ = 30 jours, µ<sub>A</sub> = µ<sub>B</sub>, la cause est indépendante de la zone… C'est l'hypothèse que l'on cherche à <b>rejeter</b>, et qui fixe la loi de la statistique de test.</p></div>
+    <div class="card"><span class="badge ok">H₁ : hypothèse alternative</span><p style="margin:10px 0 0;font-size:15px">« Il y a un effet » : µ ≠ 30, µ<sub>A</sub> &gt; µ<sub>B</sub>… Bilatérale (≠) par défaut ; unilatérale (&lt; ou &gt;) seulement si le sens est fixé <b>avant</b> de voir les données.</p></div>
+  </div>
+  <h3>L'analogie du procès</h3>
+  <div class="grid3">
+    <div class="card hov"><div class="ic"><i data-ic="eye"></i></div><h4>Présomption d'innocence</h4><p style="margin:0;font-size:15px;color:var(--muted)">H₀ est supposée vraie tant que les preuves (les données) ne sont pas accablantes.</p></div>
+    <div class="card hov"><div class="ic"><i data-ic="target"></i></div><h4>Au-delà du doute raisonnable</h4><p style="margin:0;font-size:15px;color:var(--muted)">On ne condamne que si les preuves seraient très improbables sous l'innocence : p &lt; α.</p></div>
+    <div class="card hov"><div class="ic"><i data-ic="check"></i></div><h4>« Non coupable » ≠ « innocent »</h4><p style="margin:0;font-size:15px;color:var(--muted)">Ne pas rejeter H₀ ne prouve pas H₀ : les preuves étaient peut-être juste insuffisantes (puissance).</p></div>
+  </div>
+  <div class="tbl-wrap"><table class="t heat">
+    <thead><tr><th>Décision \ Réalité</th><th>H₀ vraie</th><th>H₁ vraie</th></tr></thead>
+    <tbody><tr><td style="text-align:left!important">Ne pas rejeter H₀</td><td style="color:var(--green-d)">Correct (1 − α)</td><td style="color:var(--orange)">Erreur de 2ᵉ espèce : β</td></tr>
+    <tr><td style="text-align:left!important">Rejeter H₀</td><td style="color:var(--red)">Erreur de 1ʳᵉ espèce : α</td><td style="color:var(--green-d)">Correct : puissance 1 − β</td></tr></tbody></table></div>
+  <div class="callout"><div class="ci">i</div><p>Le cours « IC de la moyenne et puissance » détaille α, β et le calcul de la puissance. Ici, on se concentre sur le choix, la réalisation et l'interprétation des tests.</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="chap" id="s2" data-title="La valeur de p">
+  <div class="chap-head"><div class="chap-num">2</div><div><div class="kicker">Lire le résultat</div><h2>La valeur de p, enfin claire</h2></div></div>
+  <p class="lede">La valeur de p est la probabilité, <b>si H₀ était vraie</b>, d'observer une statistique au moins aussi extrême que celle obtenue. Petite valeur de p : les données sont difficilement compatibles avec H₀.</p>
+  <div class="formula"><span class="lbl">Règle de décision</span>p &lt; α &nbsp;⇒&nbsp; on rejette H₀ (résultat statistiquement significatif) &nbsp;;&nbsp; p ≥ α &nbsp;⇒&nbsp; on ne rejette pas H₀</div>
+  <div class="lab" id="labP">
+    <div class="lab-head"><span class="lab-badge">Lab 1</span><h4>Déplacez la statistique de test et regardez l'aire de la valeur de p</h4></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span class="pill-label">Loi</span><div class="seg" id="pLaw"><button data-v="z" class="on">Normale (z)</button><button data-v="t">t de Student</button></div><span class="pill-label">H₁</span><div class="seg" id="pAlt"><button data-v="ne" class="on">≠</button><button data-v="gt">&gt;</button><button data-v="lt">&lt;</button></div></div>
+      <div class="lab-grid">
+        <div><div class="chart-wrap"><canvas class="chart" id="cvP" style="height:320px"></canvas></div><div class="legend"><span><i style="background:var(--blue)"></i>Aire = valeur de p</span><span><i style="background:var(--red)"></i>Zone de rejet (α)</span></div></div>
+        <div>
+          <div class="range"><div class="rl"><span>Statistique observée</span><output id="pStatOut"></output></div><input type="range" id="pStat" min="-4" max="4" step="0.01" value="2.1"></div>
+          <div class="range"><div class="rl"><span>Degrés de liberté (loi t)</span><output id="pDfOut"></output></div><input type="range" id="pDf" min="2" max="60" step="1" value="10"></div>
+          <div class="range"><div class="rl"><span>Risque α</span><output id="pAOut"></output></div><input type="range" id="pA" min="0.01" max="0.1" step="0.01" value="0.05"></div>
+          <div class="stats-panel" id="pStats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="callout ok" style="margin:0"><div class="ci">✓</div><p><b>p = 0,02</b> : « Si la nouvelle méthode n'avait aucun effet, on observerait un écart aussi grand dans seulement 2 % des échantillons. » On rejette H₀ au risque de 5 %.</p></div>
+    <div class="callout warn" style="margin:0"><div class="ci">!</div><p><b>Ce que p n'est pas</b> : ni la probabilité que H₀ soit vraie, ni la taille de l'effet, ni son importance pratique. Un effet minuscule devient « significatif » avec un n énorme.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="chap" id="s3" data-title="Démarche et choix du test">
+  <div class="chap-head"><div class="chap-num">3</div><div><div class="kicker">Méthode</div><h2>La démarche en 6 étapes et le choix du test</h2></div></div>
+  <ol class="steps">
+    <li><b>Formuler la question pratique</b> puis H₀ et H₁ (bilatérale ou unilatérale).</li>
+    <li><b>Fixer α</b> (5 % par défaut) et l'écart Δ utile au métier ; vérifier la puissance et la taille d'échantillon.</li>
+    <li><b>Choisir le test</b> selon le type de Y, le nombre de groupes, l'appariement et la normalité (arbre ci-dessous).</li>
+    <li><b>Collecter et vérifier les conditions</b> : indépendance, normalité ou n suffisant, égalité des variances si nécessaire, effectifs attendus ≥ 5.</li>
+    <li><b>Calculer</b> la statistique et la valeur de p (Minitab, Excel), et l'intervalle de confiance de l'effet.</li>
+    <li><b>Conclure statistiquement puis pratiquement</b> : l'effet est-il réel ? est-il assez grand pour justifier une action ?</li>
+  </ol>
+  <div class="lab" id="labTree">
+    <div class="lab-head"><span class="lab-badge">Lab 2</span><h4>Arbre de décision : quel test choisir ?</h4></div>
+    <div class="lab-body"><div class="tree" id="tree"></div>
+      <div class="toolbar"><button class="tbtn" id="treeReset"><i data-ic="refresh"></i>Recommencer</button></div></div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="chap" id="s4" data-title="Tests t sur les moyennes">
+  <div class="chap-head"><div class="chap-num">4</div><div><div class="kicker">Y continue</div><h2>Tests t : 1 échantillon, 2 échantillons, apparié</h2></div></div>
+  <p class="lede">Les tests t comparent des moyennes. Tous suivent le même schéma : statistique = (écart observé − écart sous H₀) / erreur type.</p>
+  <div class="grid3">
+    <div class="formula" style="margin:0"><span class="lbl">1 échantillon (ddl = n − 1)</span>t = <span class="frac"><span><span class="ov">x</span> − µ<sub>0</sub></span><span>s / √n</span></span></div>
+    <div class="formula" style="margin:0"><span class="lbl">2 échantillons (Welch)</span>t = <span class="frac"><span><span class="ov">x</span><sub>1</sub> − <span class="ov">x</span><sub>2</sub></span><span>√(s<sub>1</sub>²/n<sub>1</sub> + s<sub>2</sub>²/n<sub>2</sub>)</span></span></div>
+    <div class="formula" style="margin:0"><span class="lbl">Apparié (sur les différences d)</span>t = <span class="frac"><span><span class="ov">d</span></span><span>s<sub>d</sub> / √n</span></span></div>
+  </div>
+  <div class="lab" id="labT1">
+    <div class="lab-head"><span class="lab-badge">Lab 3</span><h4>t à 1 échantillon : le délai de raccordement respecte-t-il 30 jours ?</h4><span class="tag-fict">données fictives pédagogiques · n = 20</span></div>
+    <div class="lab-body">
+      <textarea class="data-edit" id="t1Data" spellcheck="false"></textarea>
+      <div class="fields"><label class="field">Valeur cible µ₀<input class="inp" id="t1Mu" type="number" value="30" step="0.5"></label><label class="field">Hypothèse H₁<select class="inp" id="t1Alt"><option value="ne">µ ≠ µ₀</option><option value="gt">µ &gt; µ₀</option><option value="lt">µ &lt; µ₀</option></select></label><label class="field">α<select class="inp" id="t1A"><option>0.01</option><option selected>0.05</option><option>0.10</option></select></label></div>
+      <div class="grid2" style="align-items:start"><div><div class="chart-wrap"><canvas class="chart sm" id="cvT1"></canvas></div></div><div><div class="res-grid" id="t1Res" style="margin-top:0"></div></div></div>
+      <div id="t1V"></div>
+    </div>
+  </div>
+  <div data-tool="t1"></div>
+  <div class="lab" id="labT2">
+    <div class="lab-head"><span class="lab-badge">Lab 4</span><h4>t à 2 échantillons : la nouvelle méthode B raccourcit-elle l'intervention ?</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="grid2"><label class="field">Méthode A (actuelle)<textarea class="data-edit" id="t2A" spellcheck="false"></textarea></label><label class="field">Méthode B (nouvelle)<textarea class="data-edit" id="t2B" spellcheck="false"></textarea></label></div>
+      <div class="toolbar" style="margin:10px 0"><span class="pill-label">Variances</span><div class="seg" id="t2Pool"><button data-v="w" class="on">Non supposées égales (Welch)</button><button data-v="p">Supposées égales (groupée)</button></div></div>
+      <div class="grid2" style="align-items:start"><div><div class="chart-wrap"><canvas class="chart md" id="cvT2"></canvas></div></div><div><div class="res-grid" id="t2Res" style="margin-top:0"></div></div></div>
+      <div id="t2V"></div>
+      <p class="hint">Le lab affiche des ddl fractionnaires pour Welch (comme R ou scipy) ; Minitab les tronque à l'entier inférieur, d'où une valeur de p très légèrement différente.</p>
+    </div>
+  </div>
+  <div data-tool="t2"></div>
+  <div class="lab" id="labPair">
+    <div class="lab-head"><span class="lab-badge">Lab 5</span><h4>t apparié : la formation réduit-elle le temps de diagnostic ?</h4><span class="tag-fict">données fictives pédagogiques · 12 techniciens</span></div>
+    <div class="lab-body">
+      <div class="grid2"><label class="field">Avant formation<textarea class="data-edit" id="prB" spellcheck="false"></textarea></label><label class="field">Après formation (même ordre)<textarea class="data-edit" id="prA" spellcheck="false"></textarea></label></div>
+      <div class="grid2" style="align-items:start;margin-top:12px"><div><div class="chart-title">Chaque ligne relie un même technicien</div><div class="chart-wrap"><canvas class="chart md" id="cvPair"></canvas></div></div><div><div class="res-grid" id="prRes" style="margin-top:0"></div></div></div>
+      <div id="prV"></div>
+    </div>
+  </div>
+  <div data-tool="paired"></div>
+  <div class="callout warn"><div class="ci">!</div><p><b>Apparié ou non ?</b> Mesurer deux fois les mêmes unités (mêmes techniciens, mêmes départs, avant et après) impose le test apparié. Le lab 5 montre qu'un test à 2 échantillons sur ces mêmes données « noie » l'effet dans la variabilité entre techniciens.</p></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="chap" id="s5" data-title="Proportions et khi-deux">
+  <div class="chap-head"><div class="chap-num">5</div><div><div class="kicker">Y discrète</div><h2>Proportions et test du khi-deux</h2></div></div>
+  <p class="lede">Quand Y est un attribut (conforme / non conforme, cause A / B / C), on compare des proportions ou l'on teste l'indépendance de deux variables qualitatives.</p>
+  <div class="grid2">
+    <div class="formula" style="margin:0"><span class="lbl">2 proportions (estimation groupée p̂)</span>z = <span class="frac"><span>p̂<sub>1</sub> − p̂<sub>2</sub></span><span>√[p̂(1 − p̂)(1/n<sub>1</sub> + 1/n<sub>2</sub>)]</span></span></div>
+    <div class="formula" style="margin:0"><span class="lbl">Khi-deux d'indépendance</span>χ² = Σ <span class="frac"><span>(O − E)²</span><span>E</span></span>, &nbsp; E = <span class="frac"><span>total ligne × total colonne</span><span>N</span></span>, &nbsp; ddl = (L − 1)(C − 1)</div>
+  </div>
+  <div class="lab" id="labProp">
+    <div class="lab-head"><span class="lab-badge">Lab 6</span><h4>Conformité des chantiers d'élagage : 1 ou 2 proportions</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 10px"><div class="seg" id="prMode"><button data-v="2" class="on">2 proportions (A vs B)</button><button data-v="1">1 proportion (vs cible)</button></div></div>
+      <div class="fields">
+        <label class="field">Conformes A<input class="inp" id="pX1" type="number" value="172" min="0"></label><label class="field">Audités A<input class="inp" id="pN1" type="number" value="200" min="1"></label>
+        <label class="field p2">Conformes B<input class="inp" id="pX2" type="number" value="151" min="0"></label><label class="field p2">Audités B<input class="inp" id="pN2" type="number" value="190" min="1"></label>
+        <label class="field p1" style="display:none">Cible p₀<input class="inp" id="pP0" type="number" value="0.9" min="0.01" max="0.99" step="0.01"></label>
+      </div>
+      <div class="grid2" style="align-items:start"><div><div class="chart-wrap"><canvas class="chart md" id="cvProp"></canvas></div></div><div><div class="res-grid" id="propRes" style="margin-top:0"></div></div></div>
+      <div id="propV"></div>
+    </div>
+  </div>
+  <div data-tool="prop"></div>
+  <div class="lab" id="labChi">
+    <div class="lab-head"><span class="lab-badge">Lab 7</span><h4>Les causes d'incidents végétation dépendent-elles de la zone ?</h4><span class="tag-fict">données fictives pédagogiques · effectifs modifiables</span></div>
+    <div class="lab-body">
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Effectifs observés (modifiez les cases)</div><div class="tbl-wrap"><table class="t" id="chiIn"></table></div>
+          <div class="chart-title" style="margin-top:12px">Contributions au χ² (O − E)²/E et effectifs attendus</div><div class="tbl-wrap"><table class="t heat" id="chiOut"></table></div></div>
+        <div><div class="chart-title">Répartition des causes par zone</div><div class="chart-wrap"><canvas class="chart md" id="cvChi"></canvas></div><div class="legend" id="chiLeg"></div><div class="res-grid" id="chiRes"></div></div>
+      </div>
+      <div id="chiV"></div>
+    </div>
+  </div>
+  <div data-tool="chi"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="chap" id="s6" data-title="Variances et normalité">
+  <div class="chap-head"><div class="chap-num">6</div><div><div class="kicker">Vérifier les conditions</div><h2>Tests de variances et de normalité</h2></div></div>
+  <p class="lede">Deux vérifications précèdent souvent un test sur les moyennes : les données sont-elles normales (Anderson-Darling) ? les dispersions sont-elles comparables (F, Levene) ? Réduire la variabilité est aussi un objectif Lean Six Sigma en soi.</p>
+  <div class="grid3">
+    <div class="formula" style="margin:0"><span class="lbl">Test F (normalité requise)</span>F = s<sub>1</sub>² / s<sub>2</sub>²</div>
+    <div class="formula" style="margin:0"><span class="lbl">Levene (robuste)</span>ANOVA sur |x − médiane|</div>
+    <div class="formula" style="margin:0"><span class="lbl">Anderson-Darling</span>H₀ : loi normale</div>
+  </div>
+  <div class="lab" id="labVar">
+    <div class="lab-head"><span class="lab-badge">Lab 8</span><h4>Droite de Henry (graphique de probabilité) et comparaison des dispersions</h4><span class="tag-fict">données fictives pédagogiques</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><span class="pill-label">Série</span><div class="seg" id="adSet"><button data-v="a" class="on">Méthode A</button><button data-v="b">Méthode B</button><button data-v="k">Entreprise 3 (voirie)</button><button data-v="r">Raccordement</button></div></div>
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Graphique de probabilité normale</div><div class="chart-wrap"><canvas class="chart md" id="cvAD"></canvas></div><div class="res-grid" id="adRes"></div></div>
+        <div><div class="chart-title">Dispersion des méthodes A et B</div><div class="chart-wrap"><canvas class="chart md" id="cvVar"></canvas></div><div class="res-grid" id="varRes"></div></div>
+      </div>
+      <div id="adV"></div>
+      <p class="hint">Points alignés sur la droite : normalité plausible. Courbure en « banane » : asymétrie (cas de l'entreprise 3, délais log-normaux). Avec n &gt; 50, AD rejette pour des écarts minimes : regardez aussi le graphique.</p>
+    </div>
+  </div>
+  <div data-tool="var"></div>
+  <div data-tool="normal"></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="chap" id="s7" data-title="Tests non paramétriques">
+  <div class="chap-head"><div class="chap-num">7</div><div><div class="kicker">Quand la normalité manque</div><h2>Les alternatives non paramétriques</h2></div></div>
+  <p class="lede">Basés sur les rangs ou les médianes, ces tests ne supposent pas la normalité. Ils sont un peu moins puissants quand les données sont normales, mais bien plus robustes aux valeurs extrêmes.</p>
+  <div class="tbl-wrap"><table class="t left wrap">
+    <thead><tr><th>Situation</th><th>Test paramétrique</th><th>Alternative non paramétrique</th><th>Ce qui est comparé</th></tr></thead>
+    <tbody>
+      <tr><td>1 échantillon vs cible</td><td>t à 1 échantillon</td><td>Wilcoxon (1 échantillon), test des signes</td><td>Médiane</td></tr>
+      <tr><td>2 échantillons indépendants</td><td>t à 2 échantillons</td><td><b>Mann-Whitney</b></td><td>Position (médianes si formes identiques)</td></tr>
+      <tr><td>Données appariées</td><td>t apparié</td><td><b>Wilcoxon</b> sur les différences</td><td>Médiane des différences</td></tr>
+      <tr><td>Plus de 2 groupes</td><td>ANOVA à un facteur</td><td><b>Kruskal-Wallis</b> ; <b>Mood</b> (médianes) si valeurs aberrantes</td><td>Rangs moyens, médianes</td></tr>
+    </tbody></table></div>
+  <div class="lab" id="labNP">
+    <div class="lab-head"><span class="lab-badge">Lab 9</span><h4>Délais de remise en état de voirie : 3 entreprises, données asymétriques</h4><span class="tag-fict">données fictives pédagogiques · 3 × 9 chantiers</span></div>
+    <div class="lab-body">
+      <div class="toolbar" style="margin:0 0 12px"><div class="seg" id="npMode"><button data-v="kw" class="on">Kruskal-Wallis (3 groupes)</button><button data-v="mood">Mood (médianes)</button><button data-v="mw">Mann-Whitney (1 vs 3)</button><button data-v="wx">Wilcoxon apparié (lab 5)</button></div></div>
+      <div class="grid2" style="align-items:start"><div><div class="chart-wrap"><canvas class="chart md" id="cvNP"></canvas></div></div><div><div class="res-grid" id="npRes" style="margin-top:0"></div><div class="tbl-wrap" id="npTab"></div></div></div>
+      <div id="npV"></div>
+    </div>
+  </div>
+  <div data-tool="np"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="chap" id="s8" data-title="Faux positifs et p-hacking">
+  <div class="chap-head"><div class="chap-num">8</div><div><div class="kicker">Les erreurs en action</div><h2>5 % de faux positifs, et le piège des tests multiples</h2></div></div>
+  <p class="lede">Sous H₀, la valeur de p est uniformément répartie entre 0 et 1 : un test sur vingt est « significatif » par pur hasard. Multiplier les tests sans précaution garantit des fausses découvertes.</p>
+  <div class="lab" id="labSim">
+    <div class="lab-head"><span class="lab-badge">Lab 10</span><h4>Lancez 1 000 tests t quand H₀ est vraie, puis testez 20 indicateurs</h4><span class="tag-fict">simulation</span></div>
+    <div class="lab-body">
+      <div class="grid2" style="align-items:start">
+        <div><div class="chart-title">Distribution des 1 000 valeurs de p (deux groupes issus du même processus)</div><div class="chart-wrap"><canvas class="chart md" id="cvSim"></canvas></div>
+          <div class="toolbar"><button class="tbtn primary" id="simGo"><i data-ic="refresh"></i>Lancer 1 000 tests</button></div><div class="res-grid" id="simRes"></div></div>
+        <div><div class="chart-title">p-hacking : 20 indicateurs testés, aucun effet réel</div><div id="hackGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></div>
+          <div class="toolbar"><button class="tbtn primary" id="hackGo"><i data-ic="spark"></i>Tester 20 indicateurs</button><button class="tbtn" id="hack100">Répéter 100 fois</button><label class="switch"><input type="checkbox" id="hackBonf"> Correction de Bonferroni (α/20)</label></div>
+          <div class="res-grid" id="hackRes"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>Le p-hacking, c'est…</h4><ul class="clean" style="font-size:15px;margin:0"><li>tester de nombreux X ou sous-groupes et ne retenir que les « significatifs » ;</li><li>retirer des points « gênants » jusqu'à passer sous 0,05 ;</li><li>arrêter la collecte dès que p &lt; 0,05 ;</li><li>choisir l'unilatéral après avoir vu le sens de l'écart.</li></ul></div>
+    <div class="card"><h4>Les parades</h4><ul class="clean" style="font-size:15px;margin:0"><li>Écrire le plan d'analyse (H₀, α, n) avant la collecte.</li><li>Corriger les comparaisons multiples (Bonferroni, Tukey en ANOVA).</li><li>Confirmer un résultat exploratoire sur de nouvelles données (pilote, plan d'expériences).</li><li>Rapporter l'effet et son IC, pas seulement p.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="chap" id="s9" data-title="Cas pratique Enedis">
+  <div class="chap-head"><div class="chap-num">9</div><div><div class="kicker">Mise en situation</div><h2>Cas pratique : qualité des chantiers d'élagage</h2></div></div>
+  <p class="lede">Un projet DMAIC vise à réduire les incidents liés à la végétation. Deux questions : les causes d'incidents diffèrent-elles selon la zone ? Le prestataire A est-il plus conforme à l'audit que le prestataire B ? <span class="tag-fict">données fictives pédagogiques</span></p>
+  <div class="stepper" id="casSteps">
+    <button data-v="d" class="on"><b>D</b><span>Définir</span></button><button data-v="m"><b>M</b><span>Mesurer</span></button><button data-v="a"><b>A</b><span>Analyser</span></button><button data-v="i"><b>I</b><span>Innover</span></button><button data-v="c"><b>C</b><span>Contrôler</span></button>
+  </div>
+  <div class="card" style="padding:22px 24px">
+    <div class="step-pane on" data-p="d"><h4>Définir</h4><ul class="clean"><li><b>Y</b> : nombre d'incidents végétation sur le réseau aérien HTA ; <b>Y secondaire</b> : taux de chantiers conformes à l'audit (distances de sécurité, évacuation des rémanents, respect des prescriptions environnementales).</li><li><b>X candidats</b> : zone (plaine, bocage, montagne), prestataire, cycle d'élagage.</li><li><b>Enjeu</b> : sécurité des tiers et des intervenants, continuité de fourniture.</li></ul></div>
+    <div class="step-pane" data-p="m"><h4>Mesurer</h4><ul class="clean"><li>Codification homogène des causes d'incidents (définitions opérationnelles, test d'accord inter-évaluateurs sur un échantillon).</li><li>Audit de 200 chantiers du prestataire A et 190 du prestataire B, avec la même grille et des auditeurs tournants.</li></ul></div>
+    <div class="step-pane" data-p="a"><h4>Analyser : les 6 étapes appliquées</h4><div id="casA"></div></div>
+    <div class="step-pane" data-p="i"><h4>Innover</h4><div id="casI"></div></div>
+    <div class="step-pane" data-p="c"><h4>Contrôler</h4><ul class="clean"><li>Carte p du taux de conformité par prestataire et par mois.</li><li>Revue trimestrielle des causes d'incidents par zone (khi-deux sur l'année glissante).</li><li>Clause de progrès dans le contrat, mesurée avec la même grille d'audit.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chap" id="s10" data-title="Pièges, check-list et quiz">
+  <div class="chap-head"><div class="chap-num">10</div><div><div class="kicker">S'entraîner</div><h2>Pièges, check-list et quiz</h2></div></div>
+  <h3 style="margin-top:6px">Les pièges classiques</h3>
+  <div class="grid2" id="pitfalls"></div>
+  <h3>Check-list Black Belt avant de conclure</h3>
+  <div id="checklist"></div>
+  <div class="bar" style="height:10px"><i id="checkBar"></i></div><p class="hint" id="checkTxt" style="margin-top:8px"></p>
+  <h3>Quiz : 10 questions</h3>
+  <div class="quiz-wrap"><div id="quiz"></div>
+  <div class="score"><div><div style="font-size:12px;color:var(--muted);font-weight:600">Score</div><div class="big" id="score">0 / 10</div></div><div class="bar"><i id="scoreBar"></i></div><button class="tbtn" id="quizReset">Recommencer</button></div></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="chap" id="s11" data-title="Fiche mémo">
+  <div class="chap-head"><div class="chap-num">11</div><div><div class="kicker">À garder sous la main</div><h2>Fiche mémo des tests, Minitab et Excel</h2></div></div>
+  <div class="memo" id="memo"></div>
+  <h3>Correspondance Minitab et Excel</h3>
+  <div class="tbl-wrap"><table class="t left" id="corresp"></table></div>
+  <div class="toolbar"><button class="tbtn primary" onclick="window.print()"><i data-ic="print"></i>Imprimer le cours</button></div>
+</section>
+
+<div class="next-prev" id="nextPrev"></div>
+<div class="footer"><span>Parcours Black Belt Lean Six Sigma · Toutes les données sont fictives et pédagogiques.</span><span>Libellés Minitab en version française ; ils peuvent varier légèrement selon la version.</span></div>
+</div></main></div>
+<div id="tip"></div><div id="toast"></div>
+<script>const COURSES=[{"slug": "ic", "file": "ic-moyenne-puissance.html", "n": "1", "title": "IC de la moyenne et puissance", "sub": "Estimer µ à 95 % et dimensionner un essai", "color": "#1423DC"}, {"slug": "tests", "file": "tests-hypothese.html", "n": "2", "title": "Tests d'hypothèse", "sub": "Choisir, réaliser et interpréter un test", "color": "#4b2bd8"}, {"slug": "anova", "file": "anova-un-facteur.html", "n": "3", "title": "ANOVA à un facteur", "sub": "Comparer plus de deux moyennes", "color": "#0e7c86"}, {"slug": "regression", "file": "regression-lineaire.html", "n": "4", "title": "Régression linéaire simple", "sub": "Modéliser Y = f(X)", "color": "#232873"}, {"slug": "rm", "file": "regression-multiple.html", "n": "5", "title": "Régression linéaire multiple", "sub": "Plusieurs X, un modèle robuste", "color": "#5f8f14"}];const PAGE_SLUG="tests";</script>
+<script src="assets/core.js"></script>
+<script src="assets/data-tests.js"></script>
+<script>readColors();</script>
+<script src="assets/page-tests.js"></script>
+</body>
+</html>
